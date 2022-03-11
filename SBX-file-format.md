@@ -26,7 +26,7 @@ The first 20 bytes of the uncompressed SBX file consist of the following:
 - The signature `BA AF 55 CC`
 - A 4-byte address of a dialogue offset table, a sequence 4-byte addresses for each string
 - A 4-byte value describing the number of lines in this script
-- A 4-byte address of a second table offsets, purpose currently unknown
+- A 4-byte address of a second table offsets, purpose currently unknown; appears to always be `0x18`
 - A 4-byte value describing the number of offsets in the above table
 - An unknown 4-byte value that seems to always be 0
 
