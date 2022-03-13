@@ -1,4 +1,4 @@
-Values are ordered by: integer, raw bytes, little-endian bytes.
+Values are ordered by: integer, hex value, little-endian bytes.
 File | 4-byte Table Location | 4-byte Table Length | 16-byte Table Location | 16-byte Table Length | Dialogue Start Location
 -----|-----------------------|---------------------|------------------------|----------------------|-------------------------
 S0101|69044, `0x10DB4`, `0xB40D0100`|1878, `0x756`, `0x56070000`|24,`0x18`, `0x18000000`|237, `0xED`, `0xED000000`|76556, `0x12B0C`, `0x0C2B0100`
