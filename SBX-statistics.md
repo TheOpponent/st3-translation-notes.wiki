@@ -1,4 +1,7 @@
 Values are ordered by: integer, hex value, little-endian bytes.
+
+MGTEST.SBX and RESUME.SBX are found on multiple discs. Each copy is identical.
+
 File | 4-byte Table Location | 4-byte Table Length | 16-byte Table Location | 16-byte Table Length | Dialogue Start Location
 -----|-----------------------|---------------------|------------------------|----------------------|-------------------------
 MGTEST|848, `0x350`, `0x50030000`|26, `0x1a`, `0x1A000000`|24,`0x18`, `0x18000000`|1, `0x1`, `0x01000000`|952, `0x3b8`, `0xB8030000`
