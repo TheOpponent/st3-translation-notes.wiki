@@ -19,7 +19,7 @@ Following the header is an offset table. The offset table is a sequence of tripl
 Each offset is 8 bytes before the data being pointed to. For example, in LIPSYNC1.LIP, the first offset for dialogue in the table is `0x6A00`. The first line of dialogue is located at `0x6A08`. This is followed by the offset for the lip movement command sequence which is listed as `0x6A1B`, placing the sequence at `0x6A23`.
 
 # Dialogue and Lip Movement
-As with the [SBX files](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-file-format), the dialogue strings are encoded in Shift_JIS-2004 and terminated with a single byte `00`. Immediately following the dialogue are the lip movement commands, which also end with `00`.
+As with the [SBX files](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-file-format), the dialogue strings are encoded in Shift_JIS-2004 and terminated with a single byte `00`. Immediately following the dialogue are the lip movement commands, which also end with `00`. Dialogue in the SBX files does not have a 1:1 correspondence to the LIP files; there are slight differences between them such as extra punctuation. Text in the LIP files has precedence over the SBX versions. Replacing text for voiced lines in the SBX files appears to have no effect in-game.
 
 # End of File and Padding
 The final lip movement command sequence is padded with `40 40` to fit a 4-byte alignment. This is followed by the signature `50 4F 46 30`, or `POF0`.
