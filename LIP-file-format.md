@@ -12,7 +12,7 @@ The first 12 bytes consist of the following:
 
 # Offset Table
 Following the header is an offset table. The offset table is a sequence of triplets of 4-byte values consisting of the following:
-- An index, incremented by 1 for each entry
+- An index for a voice file in the VOICE.AFS archive, incremented by 1 for each entry
 - An offset for a line of dialogue
 - An offset for the corresponding lip movement commands
 
