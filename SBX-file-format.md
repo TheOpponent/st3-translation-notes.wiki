@@ -37,4 +37,6 @@ Following this header are data areas:
 
 The dialogue offset table is a sequence of 4-byte addresses pointing to each string. Strings are encoded in Shift_JIS-2004 and terminated with a single byte `00`. The first offset in the dialogue offset table is an empty string, only a single `00` byte.
 
+For voiced lines of dialogue, text in this file is seemingly overwritten with corresponding dialogue from the [LIPSYNC*.LIP](https://github.com/TheOpponent/st3-translation-notes/wiki/LIP-file-format) file on the disc. Changing the text in this file is not reflected in the game.
+
 The file ends with at least 1 byte `40` as padding to a 4-byte alignment.
