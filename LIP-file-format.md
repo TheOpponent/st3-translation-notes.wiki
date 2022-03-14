@@ -26,6 +26,8 @@ The final lip movement command sequence is padded with `40 40` to fit a 4-byte a
 
 Following this is a 4-byte value for the length of the padding of repeating `42 41` bytes, until the signature `45 4F 46 43 00 00 00 00`, or `EOFC` followed by 4 `00` bytes. The reasons for this padding are unknown, as is why its length is specified beforehand.
 
+The final two padding bytes in LIPSYNC1.LIP is `00 00` rather than `42 41`. The reason for this is unknown.
+
 # LIPSYNC File Statistics
 File | Data Length | Number of Entries | First Index | Padding Length
 -----|-------------|-------------------|-------------|---------------
@@ -33,4 +35,3 @@ LIPSYNC1.LIP | 290864 | 2261 | 3000, `0xBB8` | 4524, `0x11AC`
 LIPSYNC2.LIP | 309408 | 2054 | 8000, `0x1F40` | 4268, `0x10AC`
 LIPSYNC3.LIP | 233484 | 1486 | 37, `0x25` | 2972, `0xB9C`
 
-The final two padding bytes in LIPSYNC1.LIP is `00 00` rather than `42 41`. The reason for this is unknown.
