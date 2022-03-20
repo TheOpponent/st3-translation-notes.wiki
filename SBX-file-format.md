@@ -40,7 +40,7 @@ The text offset table is a sequence of 4-byte addresses pointing to each string.
 The list of strings ends with a number of subroutine calls, and this amount matches the number of entries listed for the table of 4-byte values. Each set of 4-byte values follows this format:
 1. An index, strictly increasing by 1
 2. An unknown value
-3. A data type, most commonly 0—this value denotes a relationship between values 2 and 4.
+3. A data type, most commonly 0—if this value is 0, value 2 is also 0. Otherwise, this value denotes a relationship between values 2 and 4. 
 4. An unknown value
 
 The file ends with at least 1 byte `40` as padding to a 4-byte alignment.
