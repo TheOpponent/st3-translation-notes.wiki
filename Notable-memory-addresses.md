@@ -1,0 +1,1 @@
+- `8c4c0154` - Counter for script location. Freezing this address prevents the game from advancing after dismissing the text box. Changing the value changes the next line.
