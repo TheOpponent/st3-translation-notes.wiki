@@ -44,3 +44,5 @@ The list of strings ends with a number of subroutine calls, and this amount matc
 4. An unknown value
 
 The file ends with at least 1 byte `40` as padding to a 4-byte alignment.
+
+For combat sequences, the SBN files in the SLG directory contain the relevant data. The format of these files is identical to the uncompressed SBX files.
