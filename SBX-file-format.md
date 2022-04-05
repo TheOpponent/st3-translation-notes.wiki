@@ -45,4 +45,4 @@ The list of strings ends with a number of subroutine calls, and this amount matc
 
 The file ends with at least 1 byte `40` as padding to a 4-byte alignment.
 
-For combat sequences, the SBN files in the SLG directory contain the relevant data. The format of these files is identical to the uncompressed SBX files.
+For combat sequences, the SBN files in the SLG directory contain the relevant data. After the first 8 bytes containing the `ASCR` signature and the size of the file after the first 8 bytes, the format of these files is identical to the uncompressed SBX files.
