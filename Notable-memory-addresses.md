@@ -1,6 +1,7 @@
 Address | Notes
 --------|------
 `8c00ecd8` | Pointer to contents of current line. This line is copied to this address before it is drawn to the screen.
+`8c00ece8` | Pointer to location of current line in SBX file loaded in memory. This also occurs during voiced lines, even though the text for voiced lines in SBX files is not displayed in the text box, instead being replaced by the equivalent text in the LIP file.
 `8c4bf286` | Horizontal position of current text character being drawn, 0-15.
 `8c4bf288` | Vertical position of current text character being drawn, 0-2.
 `8c4bee00` | Contents of first character in text box. Each successive character is found `0xE` addresses after the previous character.
