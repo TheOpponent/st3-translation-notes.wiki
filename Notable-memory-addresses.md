@@ -8,3 +8,4 @@ Address | Notes
 `8c4c9838` | When the current line is voiced, this is set to the index of the voiced line in the LIP file. When the current line is unvoiced, this is set to a memory address, presumably for the text of the line in the SBX file in memory.
 `8c4c9914` | Pointer to location of LIP file loaded in memory.
 `8c4c9918` | Pointer to data for current voiced line of LIP file.
+`8c4c991c` | Pointer to LIP control code currently being executed.
