@@ -1,5 +1,6 @@
 Address | Notes
 --------|------
+`8c4bbc40` | Contents of text box.
 `8c4bf286` | Horizontal position of current text character being drawn, 0-15.
 `8c4bf288` | Vertical position of current text character being drawn, 0-2.
 `8c4bee00` | Contents of first character in text box. Each successive character is found `0xE` addresses after the previous character.
