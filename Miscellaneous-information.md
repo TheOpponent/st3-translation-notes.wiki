@@ -1,3 +1,4 @@
+# Game Start Point
 Starting a new game from disc 1 loads S0101.SBX and begins gameplay at the subroutine defined at `0x1ed4b`. The flow of the first segment of the game is described by the sequence of subroutines from that point:
 ```0x1ed4b|1_01
 0x1ed50|1_02
