@@ -10,3 +10,5 @@ Address | Notes
 `8c4c9914` | Pointer to location of LIP file loaded in memory.
 `8c4c9918` | Pointer to data for current voiced line of LIP file.
 `8c4c991c` | Pointer to LIP control code currently being executed.
+`8c5ba700` | Erica score.
+`8c5ba702` | Erica score (duplicate?).
