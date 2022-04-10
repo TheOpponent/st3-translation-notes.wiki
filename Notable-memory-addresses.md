@@ -12,3 +12,5 @@ Address | Notes
 `8c4c991c` | Pointer to LIP control code currently being executed.
 `8c5ba700` | Erica score.
 `8c5ba702` | Erica score (duplicate?).
+`8c5ba720` | Glycine score.
+`8c5ba722` | Glycine score (duplicate?).
