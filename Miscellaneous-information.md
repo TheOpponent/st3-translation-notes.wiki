@@ -13,5 +13,5 @@ Starting a new game from disc 1 loads S0101.SBX and begins gameplay at the subro
 ```
 Changing the subroutine name at `0x1ed4b` will cause the game to start from that point, followed by the next. Invalid names are ignored.
 
-# Relationship Values
+# Trust Values
 Scores are 1-byte signed integers and begin at 0.
