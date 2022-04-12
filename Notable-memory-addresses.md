@@ -10,6 +10,7 @@ Address | Notes
 `8c4c9914` | Pointer to location of LIP file loaded in memory.
 `8c4c9918` | Pointer to data for current voiced line of LIP file.
 `8c4c991c` | Pointer to LIP control code currently being executed.
+`8c4c9a28` | Pointer to address of current text character to be written to the text box. Can point to SBX or LIP data.
 `8c5ba700` | Erica score. Trust scores are 2-byte signed integers.
 `8c5ba702` | Erica score (duplicate?).
 `8c5ba720` | Glycine score.
