@@ -1,3 +1,8 @@
+# Executable Sizes
+Disc | File | Size
+-----|------|-----
+1|1ST_READ.BIN|`0x239d0c` - 2268428 bytes
+
 # Game Start Point
 Starting a new game from disc 1 loads S0101.SBX and begins gameplay at the subroutine defined at `0x1ed4b`. The flow of the first segment of the game is described by the sequence of subroutines from that point:
 ```
