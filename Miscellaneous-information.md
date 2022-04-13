@@ -20,3 +20,23 @@ Changing the subroutine name at `0x1ed4b` will cause the game to start from that
 
 # Trust Values
 Scores are 2-byte signed integers and begin at 0.
+
+# Text Colors
+Code | Color
+-----|------
+00 | Black
+01 | Blue
+02 | Red
+03 | Magenta
+04 | Green
+05 | Cyan
+06 | Yellow
+07 | White
+08 | Black
+09 | Dark Blue
+10 | Dark Red
+11 | Dark Magenta
+12 | Dark Green
+13 | Dark Cyan
+14 | Dark Yellow
+15 | Gray
