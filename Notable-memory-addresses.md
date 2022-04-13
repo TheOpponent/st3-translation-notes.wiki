@@ -16,6 +16,7 @@ Address | Notes
 `8c5ba722` | Glycine score (duplicate?).
 
 # Text Character Addresses
+## Dialogue
 Each successive character is found `0xE` addresses after the previous character.
 Address | Notes
 --------|------
@@ -28,3 +29,6 @@ Address | Notes
 `8c4bee4a` | Vertical offset for successive characters after first character in text box. 2-byte signed integer. Default value is 0.
 `8c4bee4c` | Color of first character in text box. Default is 0, black.
 `8c4bee4d` | Unknown.
+
+## One Long Day Messages
+Messages in these text boxes begin at `8c4bf620` and have the same properties above.
