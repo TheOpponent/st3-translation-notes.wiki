@@ -17,18 +17,18 @@ Address | Notes
 
 # Text Character Addresses
 ## Dialogue
-Each successive character is found `0xE` addresses after the previous character.
-Address | Notes
+Text characters are defined at `8c4bee00` or `8c4bee40` when the game begins. Each successive character is found `0xE` addresses after the previous character.
+Byte | Notes
 --------|------
-`8c4bee40` | Contents of first character in text box.
-`8c4bee42` | Horizontal size of first character in text box. Default value is `0x1A`, 26 pixels.
-`8c4bee43` | Vertical size of first character in text box. Default value is `0x1A`, 26 pixels.
-`8c4bee44` | Horizontal offset of first character in text box. 2-byte signed integer. Default value is 0.
-`8c4bee46` | Vertical offset of first character in text box. 2-byte signed integer. Default value is 0.
-`8c4bee48` | Horizontal width of first character in text box. 2-byte signed integer. Default value is `0x1C`, 28 pixels.
-`8c4bee4a` | Vertical offset for successive characters after first character in text box. 2-byte signed integer. Default value is 0.
-`8c4bee4c` | Color of first character in text box. Default is 0, black.
-`8c4bee4d` | Unknown.
+`0` | Contents of first character in text box.
+`2` | Horizontal size of first character in text box. Default value is `0x1A`, 26 pixels.
+`3` | Vertical size of first character in text box. Default value is `0x1A`, 26 pixels.
+`4` | Horizontal offset of first character in text box. 2-byte signed integer. Default value is 0.
+`6` | Vertical offset of first character in text box. 2-byte signed integer. Default value is 0.
+`8` | Horizontal width of first character in text box. 2-byte signed integer. Default value is `0x1C`, 28 pixels.
+`A` | Vertical offset for successive characters after first character in text box. 2-byte signed integer. Default value is 0.
+`C` | Color of first character in text box. Default is 0, black.
+`D` | Unknown.
 
 ## One Long Day Messages
 Messages in these text boxes begin at `8c4bf620` and have the same properties above.
