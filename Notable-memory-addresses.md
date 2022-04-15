@@ -17,7 +17,7 @@ Address | Notes
 In the region of `8c4bf200`, the header `ATXT` is written. Relative to this address are properties of the text box, updated on each character draw and when a new line of text is started. Freezing the values for character properties will affect subsequent character draws.
 Offset | Notes
 -------|------
-`00` | Header `ATXT`.
+`00` | Header `ATXT`. This string is copied from `8c0f24e8`.
 `10` | Pointer.
 `18` | Pointer.
 `1C` | Pointer.
