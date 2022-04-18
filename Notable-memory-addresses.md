@@ -19,7 +19,7 @@ Offset | Notes
 -------|------
 `00` | Header `ATXT`. This string is copied from `8c0f24e8`.
 `10` | Pointer.
-`18` | Pointer.
+`18` | Pointer to text characters region.
 `1C` | Pointer.
 `26` | Horizontal position of current text character being drawn, 0-15.
 `28` | Vertical position of current text character being drawn, 0-2.
