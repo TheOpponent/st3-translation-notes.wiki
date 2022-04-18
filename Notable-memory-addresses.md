@@ -21,11 +21,14 @@ Offset | Notes
 `10` | Pointer.
 `18` | Pointer to text characters region.
 `1C` | Pointer.
+`20` | Maximum characters per line.
+`22` | Maximum number of lines.
 `26` | Horizontal position of current text character being drawn, 0-15.
 `28` | Vertical position of current text character being drawn, 0-2.
 `2C` | Horizontal size of character in text box. Default value is `0x1A`, 26 pixels.
 `2D` | Vertical size of character in text box. Default value is `0x1A`, 26 pixels.
 `2E` | Horizontal width of character in text box. 2-byte signed integer. Default value is `0x1C`, 28 pixels.
+`30` | Line height in text box.
 
 # Text Character Addresses
 ## Dialogue
