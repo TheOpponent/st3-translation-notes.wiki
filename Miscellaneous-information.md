@@ -26,6 +26,7 @@ Code | Remarks
 `@fm` | Two numbers separated by a comma will determine how many pixels away the next character will be drawn. The default value is `@fs28,0`. System messages use a single space with these two codes in tandem to create a half-width space to manually align text: `@fs13,26@fm14,0　@fs26,26@fm28,0`
 `@s` | Skip the specified number of characters.
 `@t` | Two numbers separated by a comma will override the cursor position. System messages use codes such as `@t3,0` to place menu items in confirmation dialogs.
+`@x` | Clears the text box.
 
 ## Text Colors
 Code | Color
