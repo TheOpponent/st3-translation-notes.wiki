@@ -19,28 +19,27 @@ Scores are 2-byte signed integers and begin at 0.
 # Control Codes
 In all places where text can be written, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string.
 
-## Size
-Control code `@fs` followed by two numbers separated by a comma will change the horizontal and vertical text size. The default value is `@fs26,26`.
-
-## Offset
-Control code `@fm` followed by two numbers separated by a comma will determine how many pixels away the next character will be drawn. The default value is `@fs28,0`.
-
-System messages use a single space with a control code to create a half-width space to center-align text: `@fs13,26@fm14,0　@fs26,26@fm28,0`
+Code | Remarks
+-----|--------
+`@c` | Changes text color. See the below table for color codes.
+`@fs` | Two numbers separated by a comma will change the horizontal and vertical text size. The default value is `@fs26,26`.
+`@fm` | Two numbers separated by a comma will determine how many pixels away the next character will be drawn. The default value is `@fs28,0`. System messages use a single space with these two codes in tandem to create a half-width space to manually align text: `@fs13,26@fm14,0　@fs26,26@fm28,0`
+`@s` | Unknown.
+`@t` | Two numbers separated by a comma will override the cursor position. System messages use codes such as `@t3,0` to place menu items in confirmation dialogues.
 
 ## Text Colors
-Use control code `@c` followed by one of these numbers to change text color.
 Code | Color
 -----|------
-00 | Black
-01 | Blue
-02 | Red
-03 | Magenta
-04 | Green
-05 | Cyan
-06 | Yellow
-07 | White
-08 | Black
-09 | Dark Blue
+0 | Black
+1 | Blue
+2 | Red
+3 | Magenta
+4 | Green
+5 | Cyan
+6 | Yellow
+7 | White
+8 | Black
+9 | Dark Blue
 10 | Dark Red
 11 | Dark Magenta
 12 | Dark Green
