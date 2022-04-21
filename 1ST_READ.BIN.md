@@ -38,7 +38,13 @@ This routine will write a value to R1 and copy it to the bytes for horizontal an
 
 In the same vein, R6 contains the horizontal offset before subsequent characters, which is also used as the line height. To change only the horizontal offset, R6 must be redefined before the upcoming jump at `8c10c770` to `8c0f2da8`.
 
-This hack consists of a jump from `8c10c754` to a subroutine that makes extra register writes before the instructions that write text box properties to memory:
+This hack consists of a jump from `8c10c754` to a subroutine that makes extra register writes before the instructions that write text box properties to memory.
+Address | Default value | Remarks
+--------|---------------|--------
+`8c0bba6c`|`0x1A`|Character horizontal size
+`8c0bba72`|`0x1A`|Character vertical size
+`8c0bba7c`|`0x1C`|Character horizontal offset
+`8c0bba82`|`0x1C`|Line height
 ```asm
         8c10c754 01 d0           mov.l      ->set_text_props_sub,r0                          = 8c0bba6a
         8c10c756 2b 40           jmp        @r0                                              Text character size
