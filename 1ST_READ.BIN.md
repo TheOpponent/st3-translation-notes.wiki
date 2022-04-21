@@ -47,7 +47,7 @@ Address | Default value | Remarks
 `8c0bba82`|`0x1C`|Line height
 ```asm
         8c10c754 01 d0           mov.l      ->set_text_props_sub,r0                          = 8c0bba6a
-        8c10c756 2b 40           jmp        @r0                                              Text character size
+        8c10c756 2b 40           jmp        @r0                                              
         8c10c758 09 00           nop
         8c10c75a 00              ??         00h
         8c10c75b 00              ??         00h
@@ -69,12 +69,12 @@ Address | Default value | Remarks
         8c0bba7c 0f e6           mov        #0xf,r6                                          Set character h.offset
         8c0bba7e 65 01           mov.w      r6,@(r0,r1)
         8c0bba80 30 e0           mov        #0x30,r0
-        8c0bba82 1c e6           mov        #0x1c,r6                                         Override r6 with hardcoded v.off
+        8c0bba82 1c e6           mov        #0x1c,r6                                         Override r6 with hardcoded v.offset
         8c0bba84 55 01           mov.w      r5,@(r0,r1)
         8c0bba86 43 60           mov        r4,r0
         8c0bba88 ee 04           mov.l      @(r0,r14),r4
         8c0bba8a 01 d0           mov.l      PTR_LAB_8c0bba90,r0                              = 8c10c770
-        8c0bba8c 2b 40           jmp        @r0=>LAB_8c10c770                                Return to set_test_props
+        8c0bba8c 2b 40           jmp        @r0=>LAB_8c10c770                                Return to set_text_props
         8c0bba8e 09 00           _nop
                              PTR_LAB_8c0bba90                                XREF[1]:     8c0bba8a(R)  
         8c0bba90 70 c7 10 8c     addr       LAB_8c10c770
