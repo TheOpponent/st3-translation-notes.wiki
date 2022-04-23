@@ -21,7 +21,7 @@ Each offset is 8 bytes before the data being pointed to. For example, in LIPSYNC
 # Dialogue and Lip Movement
 As with the [SBX files](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-file-format), the dialogue strings are encoded in Shift_JIS-2004 and terminated with a single byte `00`. Immediately following the dialogue are the lip movement commands, which also end with `00`. Dialogue in the SBX files does not have a 1:1 correspondence to the LIP files; there are slight differences between them such as extra punctuation. Text in the LIP files has precedence over the SBX versions. Replacing text for voiced lines in the SBX files appears to have no effect in-game.
 
-Lip movement commands are a single digit, 1-6. These will change the on-screen lip movement to one of six positions, with 6 being closed lips (hence the long strings of 6 used as beats). Digit 7 causes one character of text to be written, but no characters are drawn until another digit 1-6 is read. The closing byte `00` must be on a 1-byte alignment to properly terminate the commands.
+Lip movement commands are a single digit, 1-6. These will change the on-screen lip movement to one of six positions for one frame, and repeated digits will maintain that position for that many frames (hence the long strings of 6, typically closed lips, used as beats). Digit 7 causes one character of text to be written, but no characters are drawn until another digit 1-6 is read. The closing byte `00` must be on a 1-byte alignment to properly terminate the commands.
 
 # End of File and Padding
 The final lip movement command sequence is padded with `40 40` to fit a 4-byte alignment. This is followed by the signature `50 4F 46 30`, or `POF0`.
