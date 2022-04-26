@@ -12,4 +12,5 @@ There are 41 strings in OpOption.bin. The first string is located at `0x25CD`. T
 - A series of control codes setting text parameters, in the format `!i!h=nnn!v=nnn!x=nnn!y=nnn`. The `h` and `v` numbers are scaling factors, relative to 100%. The `x` and `y` coordinates are relative to the top-left corner of the screen.
 - The text in Shift-JIS
 - The closing codes `!d!o`
+
 Strings are terminated with byte `00`. There is one empty string at `0x2692` consisting only of `00`.
