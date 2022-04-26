@@ -79,3 +79,95 @@ Address | Default value | Remarks
                              PTR_LAB_8c0bba90                                XREF[1]:     8c0bba8a(R)  
         8c0bba90 70 c7 10 8c     addr       LAB_8c10c770
 ```
+
+## Changing Global Text Properties
+The main text box sets its own text properties with the same values as global text values, which are used in every other location that text is written, including LIPS prompts. 
+```asm
+        8c0f25b4 2c e0           mov        #0x2c,r0
+        8c0f25b6 1a e1           mov        #0x1a,r1                                         ; Text character size
+        8c0f25b8 14 0e           mov.b      r1,@(r0,r14)
+        8c0f25ba 2d e0           mov        #0x2d,r0
+                                                                                             ; Add a mov instruction to r1 here to change vertical size
+        8c0f25bc 14 0e           mov.b      r1,@(r0,r14)
+        8c0f25be 2e e0           mov        #0x2e,r0
+        8c0f25c0 1c e1           mov        #0x1c,r1                                         ; Text horizontal offset
+        8c0f25c2 15 0e           mov.w      r1,@(r0,r14)
+        8c0f25c4 30 e0           mov        #0x30,r0
+        8c0f25c6 35 0e           mov.w      r3,@(r0,r14)
+        8c0f25c8 32 e0           mov        #0x32,r0
+        8c0f25ca 35 0e           mov.w      r3,@(r0,r14)
+        8c0f25cc 34 e0           mov        #0x34,r0
+                                                                                             ; Add a mov instruction to r1 here to change line height
+        8c0f25ce 15 0e           mov.w      r1,@(r0,r14)
+        8c0f25d0 38 e0           mov        #0x38,r0
+        8c0f25d2 35 0e           mov.w      r3,@(r0,r14)
+        8c0f25d4 36 e0           mov        #0x36,r0
+        8c0f25d6 35 0e           mov.w      r3,@(r0,r14)
+        8c0f25d8 3c e0           mov        #0x3c,r0
+        8c0f25da 35 0e           mov.w      r3,@(r0,r14)
+        8c0f25dc 3a e0           mov        #0x3a,r0
+        8c0f25de 35 0e           mov.w      r3,@(r0,r14)
+        8c0f25e0 e3 64           mov        r14,r4
+```
+The routine to set these properties is very similar to that of the text box properties. As before, a customized routine with extra `mov` instructions will change text properties outside of the text box. This example will jump from `8c0f25a0` to a variant of the original code that will set the text size to 13x26 with a tile size of 14x28, setting the text size to half the original width and keeping the original height.
+Address | Default value | Remarks
+--------|---------------|--------
+`8c0bbab6`|`0x1A`|Character horizontal size
+`8c0bbabc`|`0x1A`|Character vertical size
+`8c0bbac2`|`0x1C`|Character horizontal offset
+`8c0bbad0`|`0x1C`|Line height
+```asm
+                             define_ATXT                                     XREF[1]:     8c0f258e(j)  
+        8c0f25a0 01 d0           mov.l      ->set_text_props_global,r0                       = 8c0bbaa0
+        8c0f25a2 2b 40           jmp        @r0=>set_text_props_global
+        8c0f25a4 09 00           _nop
+        8c0f25a6 00              ??         00h
+        8c0f25a7 00              ??         00h
+                             PTR_set_text_props_global_sub_8c0f25a8              XREF[1]:     8c0f25a0(R)  
+        8c0f25a8 a0 ba 0b 8c     addr       set_text_props_global
+
+...
+
+                             set_text_props_global                           XREF[2]:     FUN_8c0f254c:8c0f25a2(j), 
+                                                                                          FUN_8c0f254c:8c0f25a8(*)  
+        8c0bbaa0 00 e3           mov        #0x0,r3
+        8c0bbaa2 28 e0           mov        #0x28,r0
+        8c0bbaa4 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbaa6 26 e0           mov        #0x26,r0
+        8c0bbaa8 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbaaa 24 e0           mov        #0x24,r0
+        8c0bbaac 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbaae 2a e0           mov        #0x2a,r0
+        8c0bbab0 07 e1           mov        #0x7,r1
+        8c0bbab2 15 0e           mov.w      r1,@(r0,r14)
+        8c0bbab4 2c e0           mov        #0x2c,r0
+        8c0bbab6 0d e1           mov        #0xd,r1                                          ; Set character h.size
+        8c0bbab8 14 0e           mov.b      r1,@(r0,r14)
+        8c0bbaba 2d e0           mov        #0x2d,r0
+        8c0bbabc 1a e1           mov        #0x1a,r1                                         ; Override character v.size
+        8c0bbabe 14 0e           mov.b      r1,@(r0,r14)
+        8c0bbac0 2e e0           mov        #0x2e,r0
+        8c0bbac2 0e e1           mov        #0xe,r1                                          ; Set character h.offset
+        8c0bbac4 15 0e           mov.w      r1,@(r0,r14)
+        8c0bbac6 30 e0           mov        #0x30,r0
+        8c0bbac8 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbaca 32 e0           mov        #0x32,r0
+        8c0bbacc 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbace 34 e0           mov        #0x34,r0
+        8c0bbad0 1c e1           mov        #0x1c,r1                                         ; Override character v.offset
+        8c0bbad2 15 0e           mov.w      r1,@(r0,r14)
+        8c0bbad4 38 e0           mov        #0x38,r0
+        8c0bbad6 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbad8 36 e0           mov        #0x36,r0
+        8c0bbada 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbadc 3c e0           mov        #0x3c,r0
+        8c0bbade 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbae0 3a e0           mov        #0x3a,r0
+        8c0bbae2 35 0e           mov.w      r3,@(r0,r14)
+        8c0bbae4 e3 64           mov        r14,r4
+        8c0bbae6 01 d0           mov.l      PTR_LAB_8c0bbaec,r0                              = 8c0f25e2
+        8c0bbae8 2b 40           jmp        @r0=>LAB_8c0f25e2                                ; Return to set_text_props_global
+        8c0bbaea 09 00           _nop
+                             PTR_LAB_8c0bbaec                                XREF[1]:     8c0bbae6(R)  
+        8c0bbaec e2 25 0f 8c     addr       LAB_8c0f25e2
+```
