@@ -15,7 +15,7 @@ The first 16 bytes consist of the following:
 - A 4-byte value describing the uncompressed data size
 - A 4-byte value describing the actual compressed data size without padding
 
-The rest of the file is the PRS-compressed data. 1-8 bytes of `00` are appended to reach a file size divisible by 4. These bytes are then followed by the  signature `43 50 52 53 00 00 00 00`, or `CPRS` followed by 4 `00` bytes. This signature and all preceding `00` bytes are included in the first compressed data total.
+The rest of the file is the PRS-compressed data. 1-8 bytes of `00` are appended to reach a file size divisible by 4. These bytes are then followed by the  signature `43 50 52 53 00 00 00 00`, or `CPRS` followed by 4 `00` bytes. This signature and all preceding `00` bytes are included in the first compressed data total. Most PRS decompression tools can successfully output the original data if the first 16 bytes of the SBX file are skipped.
 
 All script files, compressed or uncompressed, end with the signature `45 4F 46 43 00 00 00 00`, or `EOFC` followed by at least 4 `00` bytes (sometimes many more).
 
