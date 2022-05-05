@@ -26,7 +26,7 @@ The first 20 bytes of the uncompressed SBX file consist of the following:
 - The signature `BA AF 55 CC`
 - A 4-byte address of a string offset table, a sequence of addresses for each string
 - A 4-byte value describing the number of strings in this script
-- A 4-byte address of a second table of sets of four 4-byte values, purpose currently unknown; appears to always be `0x18`
+- A 4-byte address of an offset table for chunks of binary data, purpose currently unknown; appears to always be `0x18`
 - A 4-byte value describing the number of entries in the above table
 - An unknown 4-byte value that seems to always be 0
 
@@ -37,7 +37,7 @@ Following this header are data areas:
 
 The text offset table is a sequence of 4-byte addresses pointing to each string. Strings are encoded in Shift_JIS-2004 and terminated with a single byte `00`. The first offset in the dialogue offset table is an empty string, only a single `00` byte. For voiced lines of dialogue, text in this file is seemingly overwritten with corresponding dialogue from the [LIPSYNC*.LIP](https://github.com/TheOpponent/st3-translation-notes/wiki/LIP-file-format) file on the disc. Changing the text in this file is not reflected in the game.
 
-The list of strings ends with a number of subroutine calls, and this amount matches the number of entries listed for the table of 4-byte values. Each set of 4-byte values follows this format:
+The list of strings ends with a number of subroutine calls, and this amount matches the number of entries of the table of binary data chunks. Each set of 4-byte values follows this format:
 1. An index, strictly increasing by 1
 2. An unknown value
 3. A data type, most commonly 0—if this value is 0, value 2 is also 0. Otherwise, this value denotes a relationship between values 2 and 4. 
