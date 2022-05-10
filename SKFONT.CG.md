@@ -1,8 +1,10 @@
-Font data is contained in SKFONT.CG. This is a raw bitmap file with no header or footer. Each character is a 13 x 13 tile, with each tile being a 16-bit grayscale image with no alpha channel—`0000` is transparent and `FFFF` is white.
+Font data is contained in SKFONT.CG. This is a raw bitmap file with no header or footer. 
 
-The only tile viewer program capable of viewing tiles at such an arbitrary size (rather than a multiple of 8) is [CrystalTile2](https://www.romhacking.net/utilities/818/). 
+Tiles are comprised of 338 bytes. Each character is a 26 x 26 tile, with each tile being a 4-bit grayscale image—`0` is transparent and `F` is white. The tile data is 26 bytes in 13 rows, with each byte representing two pixels defined by a nybble, stacked vertically. 
 
-After opening SKFONT.CG, set the width and height fields in the Tile Property dialog to 13, and the tile format to 16-bit RGBa. The default palette in the Tile Viewer is arbitrary (the data itself has no color information). In-game, opacity is displayed in black. Bytes are big-endian, unlike most other data in the game. Each tile is comprised of 338 (`0x152`) bytes.
+The only tile viewer program capable of viewing tiles at such an arbitrary size (rather than a multiple of 8) is [CrystalTile2](https://www.romhacking.net/utilities/818/). While it cannot parse the 4bpp format of these tiles, the GBA 8bpp preset can show the tiles in a legible, albeit vertically squashed, fashion.
+
+After opening SKFONT.CG, set the width field to 26, the height field to 13, and the tile format to GBA 8bpp. The default palette will show transparent areas in black and opaque areas in white.
 
 Press Ctrl+G after selecting a tile to see its location in the Offset field, then Enter to make it the first tile in the viewer. Raw data can then be seen by switching to the Hex Editor view (F6). If the file is updated in an external program while open in CrystalTile2, a prompt will appear to refresh the file.
 
