@@ -35,7 +35,7 @@ Location | Contents
 `0x6C44` | Number sign `#`
 `0x6D96` | Percent sign `%`
 `0x6EE8` | And sign `&`
+`0x703A` | Asterisk `*`
+`0x718C` | At sign `@`
 `0x8D46` | `?!`
 `0x8E98` | `!!`
-
-
