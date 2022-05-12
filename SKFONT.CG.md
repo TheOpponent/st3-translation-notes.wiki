@@ -9,21 +9,33 @@ After opening SKFONT.CG, set the width field to 26, the height field to 13, and 
 Press Ctrl+G after selecting a tile to see its location in the Offset field, then Enter to make it the first tile in the viewer. Raw data can then be seen by switching to the Hex Editor view (F6). If the file is updated in an external program while open in CrystalTile2, a prompt will appear to refresh the file.
 
 ## Notable Locations
+Some of the descriptions of the tiles at these locations may not be accurate, and instead are suggestions for what to use as replacements.
 Location | Contents
 ---------|---------
 `0xC216` | Numbers 0-9
 `0xCF4A` | Upper-case letters A-Z
 `0xF19E` | Lower-case letters a-z
-`0x548` | Period .
-`0x3F6` | Comma ,
-`0x7EC` | Colon : 
-`0x93E` | Semicolon ;
-`0xA90` | Question mark ?
-`0xBE2` | Exclamation point !
-`0x6306` | Single quotation mark '
-`0x6458` | Double quotation mark "
-`0x264A` | Dash -
-`0x8D46` | ?!
-`0x8E98` | !!
+`0x548` | Period `.`
+`0x3F6` | Comma `,`
+`0x7EC` | Colon `:` 
+`0x93E` | Semicolon `;`
+`0xA90` | Question mark `?`
+`0xBE2` | Exclamation point `!`
+`0xFD8` | Single quotation mark `'`
+`0x127C` | Double quotation mark `"`
+`0x23A6` | En dash `–`
+`0x24F8` | Em dash `—`
+`0x264A` | Dash `-`
+`0x30DA` | Opening single quotation mark `‘`
+`0x322C` | Closing single quotation mark `’`
+`0x337E` | Opening double quotation mark `“`
+`0x34D0` | Closing double quotation mark `”`
+`0x66FC` | Yen sign `￥`
+`0x684E` | Dollar sign `$`
+`0x6C44` | Number sign `#`
+`0x6D96` | Percent sign `%`
+`0x6EE8` | And sign `&`
+`0x8D46` | `?!`
+`0x8E98` | `!!`
 
 
