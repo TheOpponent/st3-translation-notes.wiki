@@ -2,6 +2,7 @@ Address | Notes
 --------|------
 `8c00ecd8` | Pointer to contents of current line. This line is copied to this address before it is drawn to the screen.
 `8c00ece8` | Pointer to location of current line in SBX file loaded in memory. This also occurs during voiced lines, even though the text for voiced lines in SBX files is not displayed in the text box, instead being replaced by the equivalent text in the LIP file.
+`8c00edac` | Pointer to `UMES` region.
 `8c4c0154` | Counter for script location. Freezing this address prevents the game from advancing after dismissing the text box. Changing the value changes the next line.
 `8c4c9838` | When the current line is voiced, this is set to the index of the voiced line in the LIP file. When the current line is unvoiced, this is set to a memory address, presumably for the text of the line in the SBX file in memory.
 `8c4c9914` | Pointer to location of LIP file loaded in memory.
