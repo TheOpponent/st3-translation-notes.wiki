@@ -10,9 +10,9 @@ Offset | Memory Location | Original Value | Remarks
 `0xfc656`|`8c10c656`|`04 e6`|Writes `0x4` to R6. This value sets the number of lines in the text box.
 `0xfc658`|`8c10c658`|`10 e5`|Writes `0x10` to R5. This value sets the number of characters per line in the text box. Changing this and the value above will change the amount of memory allocated for the text box, as well as the number of characters before a line break is forced.
 `0x204c60`-`0x2052bf`|`8c214c60`-`8c2152bf`|`00`|Blank area 1,632 bytes long.
+`0x2110d2`|`8c2210d2`|`04`|Number of frames between each character of text written to the screen. Decreasing this value will accelerate text writing speed.
 `0x21d574`-`0x21d8e7`|`8c22d574`-`8c22d8e7`||Strings for Koubu Knuckle.
 `0x21fce5`-`0x223d08`|`8c22fce5`-`8c233d08`||Strings for various system messages.
-
 
 ## Changing Dialogue Box Text Properties
 This routine sets properties for text in dialogue boxes.
