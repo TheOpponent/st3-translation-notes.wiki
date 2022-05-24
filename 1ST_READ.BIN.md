@@ -13,6 +13,10 @@ Offset | Memory Location | Original Value | Remarks
 `0x2110d2`|`8c2210d2`|`04`|Number of frames between each character of text written to the screen. Decreasing this value will accelerate text writing speed.
 `0x21d574`-`0x21d8e7`|`8c22d574`-`8c22d8e7`||Strings for Koubu Knuckle.
 `0x21fce5`-`0x223d08`|`8c22fce5`-`8c233d08`||Strings for various system messages.
+`0x226570`|`8c236570`|`00 00 85 43`, 266.0|Normal LIPS dialog box coordinates. Bottom-right corner, Y coordinate. Copied to `8c1fe180`. These four coordinates are floating points that are copied to `8c1fe174`-`8c1fe180` during the Licensed by Sega screen during console boot.
+`0x226574`|`8c236574`|`00 c0 09 44`, 551.0|Normal LIPS dialog box coordinates. Bottom-right corner, X coordinate. Copied to `8c1fe17c`.
+`0x226578`|`8c236578`|`00 00 07 43`, 135.0|Normal LIPS dialog box coordinates. Top-left corner, Y coordinate. Copied to `8c1fe178`.
+`0x22657c`|`8c23657c`|`00 00 b2 42`, 89.0|Normal LIPS dialog box coordinates. Top-left corner, X coordinate. Copied to `8c1fe174`.
 
 ## Changing Dialogue Box Text Properties
 This routine sets properties for text in dialogue boxes.
