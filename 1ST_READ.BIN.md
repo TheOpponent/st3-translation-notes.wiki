@@ -176,3 +176,46 @@ Address | Default value | Remarks
                              PTR_LAB_8c0bbaec                                XREF[1]:     8c0bbae6(R)  
         8c0bbaec e2 25 0f 8c     addr       LAB_8c0f25e2
 ```
+
+## Changing LIPS Dialog Text Limits
+The LIPS dialogs have a character limit of 18. This is calculated using the function at `8c11738c`. This function takes the total width of the LIPS dialog (551 - 89 = 462) and divides it by a float constant of 26.0 from a subroutine at `8c11817c` to get a result of 17. 1.0 is added to this, for a total of 18.
+```asm
+        8c1173f8 e3 60           mov        r14,r0                                          ; Load base address for stored LIPS properties
+        8c1173fa 08 70           add        #0x8,r0
+        8c1173fc 08 f1           fmov.s     @r0,fr1                                         ; Load bottom-right X coordinate of dialog
+        8c1173fe e8 f0           fmov.s     @r14,fr0                                        ; Load top-left X coordinate of dialog
+        8c117400 01 f1           fsub       fr0,fr1                                         ; Bottom-right X - Top-left X
+        8c117402 f3 f1           fdiv       fr15,fr1                                        ; ...divided by character width
+        8c117404 20 f1           fadd       fr2,fr1                                         ; ...plus 1
+        8c117406 3d f1           ftrc       fr1,FPUL
+        8c117408 5a 05           sts        FPUL,r5                                         ; Store result of LIPS line character limit calculations
+        8c11740a 73 d0           mov.l      DAT_8c1175d8,r0                                 = 00000134h
+        8c11740c d3 64           mov        r13,r4
+        8c11740e 0c 34           add        r0,r4
+        8c117410 72 d0           mov.l      ->FUN_8c0f24b0,r0                               = 8c0f24b0
+        8c117412 0b 40           jsr        @r0=>FUN_8c0f24b0                               ; Write results to new ATXT region
+```
+Rather than change the calculations to get a larger result, these floating point operations can be replaced with another subroutine that returns another float constant. The largest usable value with this method is 36 characters.
+```asm
+        8c1173f8 01 d0           mov.l      ->get_new_lips_char_limit,r0                    
+        8c1173fa 0b 40           jsr        @r0=>get_new_lips_char_limit                     
+        8c1173fc 09 00           _nop                                                       
+        8c1173fe 09 00           nop                                                         
+                             PTR_get_new_lips_char_limit_8c117400            XREF[1]:     8c1173f8(R)  
+        8c117400 00 bb 0b 8c     addr       get_new_lips_char_limit                          
+        8c117404 09 00           nop                                                         
+
+...
+
+                             get_new_lips_char_limit                         XREF[2]:     FUN_8c11738c:8c1173fa(c), 
+                                                                                          FUN_8c11738c:8c117400(*)  
+        8c0bbb00 02 c7           mova       lips_char_limit,r0                               = 38.0
+        8c0bbb02 01 d5           mov.l      PTR_LAB_8c0bbb08,r5                              = 8c117406
+        8c0bbb04 2b 45           jmp        @r5=>LAB_8c117406
+        8c0bbb06 08 f1           _fmov.s    @r0=>lips_char_limit,fr1                         = 38.0
+                             PTR_LAB_8c0bbb08                                XREF[1]:     get_new_lips_char_limit:8c0bbb02
+        8c0bbb08 06 74 11 8c     addr       LAB_8c117406
+                             lips_char_limit                                 XREF[2]:     get_new_lips_char_limit:8c0bbb00
+                                                                                          get_new_lips_char_limit:8c0bbb06
+        8c0bbb0c 00 00 18 42     float      38.0
+```
