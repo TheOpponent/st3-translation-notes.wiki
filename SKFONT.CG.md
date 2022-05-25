@@ -1,6 +1,6 @@
 Font data is contained in SKFONT.CG. This is a raw bitmap file with no header or footer. 
 
-Tiles are comprised of 338 bytes. Each character is a 26 x 26 tile, with each tile being a 4-bit grayscale image—`0` is transparent and `F` is opaque. The tile data is 26 bytes in 13 rows, with each byte representing two pixels defined by a nybble, stacked vertically. The upper pixel is contained in the right nybble and the lower pixel in the left nybble—the byte `0F` represents a fully opaque pixel above a transparent pixel. 
+Tiles are comprised of 338 bytes. Each character is a 26 x 26 tile, with each tile being a 4-bit grayscale image—`0` is transparent and `F` is opaque. The tile data is 26 bytes in 13 rows, with each byte representing two pixels defined by a nybble, stacked vertically. The upper pixel is contained in the right nybble and the lower pixel in the left nybble—e.g. the byte `0F` represents a fully opaque pixel above a transparent pixel. 
 
 The only tile viewer program capable of viewing tiles at such an arbitrary size (rather than a multiple of 8) is [CrystalTile2](https://www.romhacking.net/utilities/818/). While it cannot parse the 4bpp format of these tiles, the GBA 8bpp preset can show the tiles in a legible, albeit vertically squashed, fashion.
 
