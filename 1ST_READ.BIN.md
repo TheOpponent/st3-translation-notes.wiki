@@ -31,7 +31,7 @@ This routine sets properties for text in dialogue boxes.
         8c10c75e 43 60           mov        r4,r0
         8c10c760 ee 01           mov.l      @(r0,r14),r1
         8c10c762 2e e0           mov        #0x2e,r0
-        8c10c764 1c e6           mov        #0x1c,r6                                         ; Text box horizontal offset
+        8c10c764 1c e6           mov        #0x1c,r6                                         ; Text character offset
         8c10c766 65 01           mov.w      r6,@(r0,r1)
         8c10c768 30 e0           mov        #0x30,r0
                                                                                              ; Add a mov instruction to r6 here to change line height
@@ -43,7 +43,7 @@ This routine will write a value to R1 and copy it to the bytes for horizontal an
 
 In the same vein, R6 contains the horizontal offset before subsequent characters, which is also used as the line height. To change only the horizontal offset, R6 must be redefined before the upcoming jump at `8c10c770` to `8c0f2da8`.
 
-This hack consists of a jump from `8c10c754` to a subroutine that makes extra register writes before the instructions that write text box properties to memory.
+This hack consists of a jump from `8c10c754` to a subroutine that makes extra register writes before the instructions that write text box properties to memory. It is recommended to change the horizontal offset while keeping the character size unchanged, and create new tiles that use the left side for the glyph.
 Address | Default value | Remarks
 --------|---------------|--------
 `8c0bba6c`|`0x1A`|Character horizontal size
@@ -63,7 +63,7 @@ Address | Default value | Remarks
 
                              set_text_props_sub                              XREF[1]:     8c10c75c(*)  
         8c0bba6a 2c e0           mov        #0x2c,r0
-        8c0bba6c 0e e1           mov        #0xe,r1                                          ; Set character h.size
+        8c0bba6c 0e e1           mov        #0x1a,r1                                         ; Set character h.size
         8c0bba6e 14 03           mov.b      r1,@(r0,r3)
         8c0bba70 2d e0           mov        #0x2d,r0
         8c0bba72 1a e1           mov        #0x1a,r1                                         ; Set character v.size
@@ -71,10 +71,10 @@ Address | Default value | Remarks
         8c0bba76 43 60           mov        r4,r0
         8c0bba78 ee 01           mov.l      @(r0,r14),r1
         8c0bba7a 2e e0           mov        #0x2e,r0
-        8c0bba7c 0f e6           mov        #0xf,r6                                          ; Set character h.offset
+        8c0bba7c 0f e6           mov        #0xb,r6                                          ; Override character h.offset
         8c0bba7e 65 01           mov.w      r6,@(r0,r1)
         8c0bba80 30 e0           mov        #0x30,r0
-        8c0bba82 1c e6           mov        #0x1c,r6                                         ; Override r6 with hardcoded v.offset
+        8c0bba82 1c e6           mov        #0x1c,r6                                         ; Set original v.offset
         8c0bba84 55 01           mov.w      r5,@(r0,r1)
         8c0bba86 43 60           mov        r4,r0
         8c0bba88 ee 04           mov.l      @(r0,r14),r4
@@ -114,7 +114,7 @@ The main text box sets its own text properties with the same values as global te
         8c0f25de 35 0e           mov.w      r3,@(r0,r14)
         8c0f25e0 e3 64           mov        r14,r4
 ```
-The routine to set these properties is very similar to that of the text box properties. As before, a customized routine with extra `mov` instructions will change text properties outside of the text box. This example will jump from `8c0f25a0` to a variant of the original code that will set the text size to 13x26 with a tile size of 14x28, setting the text size to half the original width and keeping the original height.
+The routine to set these properties is very similar to that of the text box properties. As before, a customized routine with extra `mov` instructions will change text properties outside of the text box.
 Address | Default value | Remarks
 --------|---------------|--------
 `8c0bbab6`|`0x1A`|Character horizontal size
@@ -146,20 +146,20 @@ Address | Default value | Remarks
         8c0bbab0 07 e1           mov        #0x7,r1
         8c0bbab2 15 0e           mov.w      r1,@(r0,r14)
         8c0bbab4 2c e0           mov        #0x2c,r0
-        8c0bbab6 0d e1           mov        #0xd,r1                                          ; Set character h.size
+        8c0bbab6 0d e1           mov        #0x1a,r1                                         ; Set character h.size
         8c0bbab8 14 0e           mov.b      r1,@(r0,r14)
         8c0bbaba 2d e0           mov        #0x2d,r0
-        8c0bbabc 1a e1           mov        #0x1a,r1                                         ; Override character v.size
+        8c0bbabc 1a e1           mov        #0x1a,r1                                         ; Set character v.size
         8c0bbabe 14 0e           mov.b      r1,@(r0,r14)
         8c0bbac0 2e e0           mov        #0x2e,r0
-        8c0bbac2 0e e1           mov        #0xe,r1                                          ; Set character h.offset
+        8c0bbac2 0e e1           mov        #0xb,r1                                          ; Override character h.offset
         8c0bbac4 15 0e           mov.w      r1,@(r0,r14)
         8c0bbac6 30 e0           mov        #0x30,r0
         8c0bbac8 35 0e           mov.w      r3,@(r0,r14)
         8c0bbaca 32 e0           mov        #0x32,r0
         8c0bbacc 35 0e           mov.w      r3,@(r0,r14)
         8c0bbace 34 e0           mov        #0x34,r0
-        8c0bbad0 1c e1           mov        #0x1c,r1                                         ; Override character v.offset
+        8c0bbad0 1c e1           mov        #0x1c,r1                                         ; Set original v.offset
         8c0bbad2 15 0e           mov.w      r1,@(r0,r14)
         8c0bbad4 38 e0           mov        #0x38,r0
         8c0bbad6 35 0e           mov.w      r3,@(r0,r14)
