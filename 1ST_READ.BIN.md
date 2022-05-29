@@ -7,8 +7,10 @@ Offset | Memory Location | Original Value | Remarks
 `0xb00f4`-`0xb1baf`|`8c0c00f4`-`8c0c1baf`|`00`|Blank area 6,884 bytes long.
 `0xe25b6`|`8c0f25b6`|`1a e1`|Writes `0x1A` to R1. This value sets the character size. This is written by `8c0f25b8` and `8c0f25bc` to the `ATXT` region, allowing for square characters only.
 `0xe25c0`|`8c0f25c0`|`1c e1`|Writes `0x1C` to R1. This value sets the character offset. This is written by `8c0f25c2` and `8c0f25ce` to the `ATXT` region, allowing for square characters only.
-`0xfc656`|`8c10c656`|`04 e6`|Writes `0x4` to R6. This value sets the number of lines in the text box.
-`0xfc658`|`8c10c658`|`10 e5`|Writes `0x10` to R5. This value sets the number of characters per line in the text box. Changing this and the value above will change the amount of memory allocated for the text box, as well as the number of characters before a line break is forced.
+`0xfc656`|`8c10c656`|`04 e6`|Writes `0x4` to R6. This value sets the number of lines in the text box for dialogue.
+`0xfc658`|`8c10c658`|`10 e5`|Writes `0x10` to R5. This value sets the number of characters per line in the text box for dialogue. Changing this and the value above will change the amount of memory allocated for the text box, as well as the number of characters before a line break is forced.
+`0x132e94`|`8c142e94`|`04 e6`|Writes `0x4` to R6. This value sets the number of lines in the text box for non-dialogue text, such as item descriptions.
+`0x132e96`|`8c142e96`|`10 e5`|Writes `0x10` to R5. This value sets the number of characters per line in the text box for non-dialogue text. Changing this and the value above will change the amount of memory allocated for the non-dialogue text box, as well as the number of characters before a line break is forced.
 `0x204c60`-`0x2052bf`|`8c214c60`-`8c2152bf`|`00`|Blank area 1,632 bytes long.
 `0x2110d2`|`8c2210d2`|`04`|Number of frames between each character of text written to the screen. Decreasing this value will accelerate text writing speed.
 `0x214c00`-`0x215053`|`8c224c00`-`8c225053`||Strings for map labels.
