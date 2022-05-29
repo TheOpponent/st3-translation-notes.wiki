@@ -14,6 +14,7 @@ Offset | Memory Location | Original Value | Remarks
 `0x204c60`-`0x2052bf`|`8c214c60`-`8c2152bf`|`00`|Blank area 1,632 bytes long.
 `0x2110d2`|`8c2210d2`|`04`|Number of frames between each character of text written to the screen. Decreasing this value will accelerate text writing speed.
 `0x214c00`-`0x215053`|`8c224c00`-`8c225053`||Strings for map labels.
+`0x21581e`|`8c22581e`|`@fs22,22@fm24,0`|Most strings for map labels are located in the above block, but some are read from script files instead. In these cases, this string containing control codes is prepended to the string from the script.
 `0x21d574`-`0x21d8e7`|`8c22d574`-`8c22d8e7`||Strings for Koubu Knuckle.
 `0x21fce5`-`0x223d08`|`8c22fce5`-`8c233d08`||Strings for various system messages.
 `0x226570`|`8c236570`|`00 00 85 43`, 266.0|Normal LIPS dialog box coordinates. Bottom-right corner, Y coordinate. Copied to `8c1fe180`. These four coordinates are floating points that are copied to `8c1fe174`-`8c1fe180` during the Licensed by Sega screen during console boot.
