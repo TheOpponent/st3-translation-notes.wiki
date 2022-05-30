@@ -198,7 +198,7 @@ The LIPS dialogs have a character limit of 18. This is calculated using the func
         8c117410 72 d0           mov.l      ->FUN_8c0f24b0,r0                               = 8c0f24b0
         8c117412 0b 40           jsr        @r0=>FUN_8c0f24b0                               ; Write results to new ATXT region
 ```
-Rather than change the calculations to get a larger result, these floating point operations can be replaced with another subroutine that returns another float constant. The largest usable value with this method is 36 characters. For Analog LIPS dialogs, the effect character limit for characters with a width of 11 is about 30 characters due to the smaller size of the graphic.
+Rather than change the calculations to get a larger result, these floating point operations can be replaced with another subroutine that returns another float constant. The largest usable value with this method is 36 characters. For Analog LIPS dialogs, the effective character limit for characters with a width of 11 is about 30 characters due to the smaller size of the graphic.
 ```asm
         8c1173f8 01 d0           mov.l      ->get_new_lips_char_limit,r0                    
         8c1173fa 0b 40           jsr        @r0=>get_new_lips_char_limit                     
