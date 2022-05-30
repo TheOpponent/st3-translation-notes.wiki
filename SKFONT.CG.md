@@ -39,4 +39,4 @@ Location | Contents
 `0x718C` | At sign `@`
 `0x8D46` | `?!`
 `0x8E98` | `!!`
-`0x28998` | The largest block of kanji begins at this address through the end of the file. This character has the codepoint `0x8492`. These can be used for any purpose where simple text replacement isn't possible, such as map labels defined in scripts.
+`0x28998` | The largest block of kanji begins at this address through the end of the file. This character, 亜, has the Shift-JIS codepoint `0x889F`. These can be used for any purpose where simple text replacement isn't possible, such as map labels defined in scripts.
