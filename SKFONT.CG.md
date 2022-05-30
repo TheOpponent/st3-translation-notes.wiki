@@ -39,4 +39,4 @@ Location | Contents
 `0x718C` | At sign `@`
 `0x8D46` | `?!`
 `0x8E98` | `!!`
-`0x28998` | The largest block of kanji begins at this address through the end of the file. This character, 亜, has the Shift-JIS codepoint `0x889F`. These can be used for any purpose where simple text replacement isn't possible, such as map labels defined in scripts.
+`0x28998` | The largest block of kanji begins at this address through the end of the file. This character, 亜, has the Shift-JIS codepoint `0x889F`. These can be used for any purpose where simple text replacement isn't possible, such as map labels defined in scripts. Refer to [this table](http://www.rikai.com/library/kanjitables/kanji_codes.sjis.shtml) starting at the second column at the `88 9e` row.
