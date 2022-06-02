@@ -1,6 +1,6 @@
-Several files contain collections of sequences of textures with the signature `BPV1`. The header contains information on the number of textures, their PVR formats, and dimensions. The pixel data for the textures are then stored one after another with no intervening headers.
+Several files contain collections of sequences of PVR textures with the signature `BPV1`. The header contains information on the number of textures, their PVR formats, and dimensions. The pixel data for the textures are then stored one after another with no intervening headers.
 
-Information on this format is based on findings from [DerekPascarella](https://github.com/DerekPascarella).
+Information on this format is based on findings from [DerekPascarella](https://github.com/DerekPascarella) and the PVR format as documented at https://github.com/nickworonekin/puyotools/wiki/PVR-Texture. 
 
 ## Header
 The first 16 bytes consist of the following:
