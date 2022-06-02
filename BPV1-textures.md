@@ -1,5 +1,7 @@
 Several files contain collections of sequences of textures with the signature `BPV1`. The header contains information on the number of textures, their PVR formats, and dimensions. The pixel data for the textures are then stored one after another with no intervening headers.
 
+Information on this format is based on findings from [DerekPascarella](https://github.com/DerekPascarella).
+
 ## Header
 The first 16 bytes consist of the following:
 - The signature `42 50 56 31`, or `BPV1` in ASCII
