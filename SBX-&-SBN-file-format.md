@@ -10,10 +10,12 @@ The compression used is a variation of the PRS compression scheme used in many S
 Data sizes and addresses are little-endian unsigned integers.
 
 The first 16 bytes consist of the following:
-- The signature `41 53 43 52`, or `ASCR` in ASCII
-- A 4-byte value describing the compressed data size including padding and `CPRS` footer (detailed below). 
-- A 4-byte value describing the uncompressed data size
-- A 4-byte value describing the actual compressed data size without padding
+Offset|Length|Description
+------|------|-----------
+`0x0` | 4 | The signature `41 53 43 52`, or `ASCR` in ASCII
+`0x4` | 4 | The compressed data size including padding and `CPRS` footer (detailed below)
+`0x8` | 4 | Uncompressed data size
+`0xC` | 4 | Actual compressed data size without padding
 
 The rest of the file is the PRS-compressed data. 1-8 bytes of `00` are appended to reach a file size divisible by 4. These bytes are then followed by the  signature `43 50 52 53 00 00 00 00`, or `CPRS` followed by 4 `00` bytes. This signature and all preceding `00` bytes are included in the first compressed data total. Most PRS decompression tools can successfully output the original data if the first 16 bytes of the SBX file are skipped.
 
@@ -23,12 +25,14 @@ The forum thread has a post containing Python scripts to decompress SBX files an
 
 # Script Format
 The first 20 bytes of the uncompressed SBX file consist of the following:
-- The signature `BA AF 55 CC`
-- A 4-byte address of a string offset table, a sequence of addresses for each string
-- A 4-byte value describing the number of strings in this script
-- A 4-byte address of an offset table for chunks of binary data, purpose currently unknown; appears to always be `0x18`
-- A 4-byte value describing the number of entries in the above table
-- An unknown 4-byte value that seems to always be 0
+Offset|Length|Description
+------|------|-----------
+`0x0` | 4 | The signature `BA AF 55 CC`
+`0x4` | 4 | Location of a string offset table, a sequence of addresses for each string
+`0x8` | 4 | Number of strings in this script
+`0xC` | 4 | Location of an offset table for chunks of binary data, purpose currently unknown; appears to always be `0x18`
+`0x10` | 4 | Number of entries in the above table
+`0x14` | 4 | `00`
 
 Following this header are data areas:
 - Script-specific bytecode
