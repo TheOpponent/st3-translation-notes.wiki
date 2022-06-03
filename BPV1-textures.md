@@ -33,9 +33,9 @@ Offset|Length|Description
 `0x14` | 4 | Texture height
 `0x18` | 20 | `00` 
 
-See [this page](https://github.com/nickworonekin/puyotools/wiki/PVR-Texture#pixel-and-data-formats) for information on PVR pixel and data formats. Some formats contained in these `BPV1` containers are not supported by current tools.
+See [this page](https://github.com/nickworonekin/puyotools/wiki/PVR-Texture#pixel-and-data-formats) for information on PVR pixel and data formats. Some formats contained in these chunks are not supported by current tools.
 
-Following the tables is the PVR texture data for each entry, one after the other. This data can be copied into a handcrafted PVR file with the corresponding format data written into the header to form a valid PVR texture.
+Following the tables is the PVR texture data for each entry, one after another. This data can be copied into a handcrafted PVR file with the corresponding format data written into the header to form a valid PVR texture.
 
 ## BTLA header
 Larger files may contain a table with a signature of `BTLA` preceding a collection of `BPV1` chunks.
