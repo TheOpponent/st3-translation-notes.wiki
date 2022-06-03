@@ -6,20 +6,24 @@ Data sizes and addresses are little-endian unsigned integers.
 
 # Header
 The first 12 bytes consist of the following:
-- The signature `41 4C 50 44`, or `ALPD` in ASCII
-- A 4-byte value describing the file size from the end of this value to the padding after the last line of dialogue (`0x08` to end of data)
-- A 4-byte value describing the number of lines of dialogue
+Offset|Length|Description
+------|------|-----------
+`0x0` | 4 | The signature `41 4C 50 44`, or `ALPD` in ASCII
+`0x4` | 4 | File size from the end of this value to the padding after the last line of dialogue, starting after the first 8 bytes
+`0x8` | 4 | Number of lines of dialogue
 
 # Offset Table
 Following the header is an offset table. The offset table is a sequence of triplets of 4-byte values consisting of the following:
-- An index for a voice file in the VOICE.AFS archive
-- An offset for a line of dialogue
-- An offset for the corresponding lip movement commands
+Offset|Length|Description
+------|------|-----------
+`0x0` | 4 | An index for a voice file in the VOICE.AFS archive
+`0x4` | 4 | An offset for a line of dialogue, minus 8
+`0x8` | 4 | An offset for the corresponding lip movement commands, minus 8
 
 Each offset is 8 bytes before the data being pointed to. For example, in LIPSYNC1.LIP, the first offset for dialogue in the table is `0x6A00`. The first line of dialogue is located at `0x6A08`. This is followed by the offset for the lip movement command sequence which is listed as `0x6A1B`, placing the sequence at `0x6A23`.
 
 # Dialogue and Lip Movement
-As with the [SBX files](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-file-format), the dialogue strings are encoded in Shift_JIS-2004 and terminated with a single byte `00`. Immediately following the dialogue are the lip movement commands, which also end with `00`. Dialogue in the SBX files does not have a 1:1 correspondence to the LIP files; there are slight differences between them such as extra punctuation. Text in the LIP files has precedence over the SBX versions. Replacing text for voiced lines in the SBX files appears to have no effect in-game.
+As with the [SBX files](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-file-format), the dialogue strings are encoded in Shift_JIS-2004 and null-terminated. Immediately following the dialogue are the lip movement commands, which are also null-terminated. Dialogue in the SBX files does not have a 1:1 correspondence to the LIP files; there are slight differences between them such as extra punctuation. Text in the LIP files has precedence over the SBX versions. Replacing text for voiced lines in the SBX files appears to have no effect in-game.
 
 Lip movement commands are a single digit, 1-6. These will change the on-screen lip movement to one of six positions for one frame, and repeated digits will maintain that position for that many frames (hence the long strings of 6, typically closed lips, used as beats). Digit 7 causes one character of text to be written, but no characters are drawn until another digit 1-6 is read. The closing byte `00` must be on a 1-byte alignment to properly terminate the commands.
 
