@@ -4,12 +4,12 @@ Information on this format is based on findings from [DerekPascarella](https://g
 
 ## Header
 The first 16 bytes consist of the following:
-Offset|Description
-------|-----------
-`0x0` | The signature `42 50 56 31`, or `BPV1` in ASCII
-`0x4` | The size of this `BPV1` chunk, starting after the first 8 bytes
-`0x8` | Sub-header length, usually `0x8`
-`0xC` | The number of textures in this chunk, 1 or more
+Offset|Length|Description
+------|------|-----------
+`0x0` | 4 | The signature `42 50 56 31`, or `BPV1` in ASCII
+`0x4` | 4 | The size of this `BPV1` chunk, starting after the first 8 bytes
+`0x8` | 4 | Sub-header length, usually `0x8`
+`0xC` | 4 | The number of textures in this chunk, 1 or more
 
 ## Offset Tables and Data
 Following the header are two offset tables, both containing a number of entries equal to the number of textures.
@@ -17,7 +17,7 @@ Following the header are two offset tables, both containing a number of entries 
 The first table contains data describing entries in the next table. Each entry contains the following data:
 Offset|Length|Description
 ------|------|-----------
-`0x0` | 4 |Offset for the entry in the next table, starting after the first 8 bytes
+`0x0` | 4 | Offset for the entry in the next table, starting after the first 8 bytes
 `0x4` | 4 | An unknown value, usually `00 00 80 40`
 `0x8` | 4 | An unknown value, possibly an ID
 
