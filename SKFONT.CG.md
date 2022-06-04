@@ -8,6 +8,8 @@ After opening SKFONT.CG, set the width field to 26, the height field to 13, and 
 
 Press Ctrl+G after selecting a tile to see its location in the Offset field, then Enter to make it the first tile in the viewer. Raw data can then be seen by switching to the Hex Editor view (F6). If the file is updated in an external program while open in CrystalTile2, a prompt will appear to refresh the file.
 
+The contents of SKFONT.CG are written into memory at `8ccd7ec0`. Tiles that will not be used for translation purposes can be reused arbitrarily (e.g. for custom code) and pointed to with offsets starting at this address.
+
 ## Notable Locations
 Some of the descriptions of the tiles at these locations may not be accurate, and instead are suggestions for what to use as replacements.
 Location | Contents
@@ -40,3 +42,4 @@ Location | Contents
 `0x8D46` | `?!`
 `0x8E98` | `!!`
 `0x28998` | The largest block of kanji begins at this address through the end of the file. This character, 亜, has the Shift-JIS codepoint `0x889F`. These can be used for any purpose where simple text replacement isn't possible, such as map labels defined in scripts. Refer to [this table](http://www.rikai.com/library/kanjitables/kanji_codes.sjis.shtml) starting at the second column at the `88 9e` row.
+`0x11D5A4` | Blank space.
