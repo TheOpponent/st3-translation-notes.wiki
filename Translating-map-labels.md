@@ -10,7 +10,7 @@ Offset | Example value | Description
 `0x4` | `00 00 00 00` | `00`
 `0x8` | `64 00 00 00` | ID?
 `0xC` | `42 00 00 00` | Label graphic width; default values are in multiples of 22 pixels per character
-`0x10` | `00 4c 22 8c` | Pointer to string; this one is "@fs22,22@fm24,0下町へ"
+`0x10` | `00 4c 22 8c` | Little-endian pointer to string; this one at `8c224c00` is "@fs22,22@fm24,0下町へ"
 `0x14` | `00 00 00 00` | Floating point for X coordinate of hotspot location
 `0x18` | `9a 99 11 c1` | Floating point for Y coordinate of hotspot location
 
