@@ -23,4 +23,9 @@ At `0x21581` in 1ST_READ.BIN is a string that is prepended to strings in the scr
 
 When the map label is rendered, the number of characters in the string in the script file is used to calculate the length of the label graphic. It is recommended to edit kanji tiles in SKFONT.CG into the translated text and change the string in the script file to the former kanji. In order to facilitate this change, the above string should be changed to "@fs22,22@fm22,0", setting the `@fm` value equal to the `@fs` value.
 
-As noted on the page on [SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG#notable-locations), an easy way to do this is to start with the first character in the Shift-JIS table and edit enough consecutive tiles to fit the translated label, then using the kanji that used to correspond to those tiles, such as the first four Shift-JIS characters: "亜唖娃阿". This can be repeated as many times as needed with successive characters to translate all such labels. Because the font offset is changed to remove the gap between tiles, some experimentation with text placement within the tiles will be needed to center the label. In most cases, the text should be written slightly left of center.
+As noted on the page on [SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG#notable-locations), an easy way to do this is to start with the first character in the Shift-JIS table and edit enough consecutive tiles to fit the translated label, then using the kanji that used to correspond to those tiles, such as the first four Shift-JIS characters: "亜唖娃阿". This can be repeated as many times as needed with successive characters to translate all such labels. B
+
+ecause the font offset is changed to remove the gap between tiles, some experimentation with text placement within the tiles will be needed to center the label. In most cases, the text should be written slightly left of center. See the below example:
+
+![Example translated map label](https://user-images.githubusercontent.com/8432212/172066358-71dc951f-de45-415e-8f09-a2dd0a14054f.png)
+
