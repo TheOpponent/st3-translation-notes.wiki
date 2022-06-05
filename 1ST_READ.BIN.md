@@ -46,13 +46,15 @@ This routine will write a value to R1 and copy it to the bytes for horizontal an
 
 In the same vein, R6 contains the horizontal offset before subsequent characters, which is also used as the line height. To change only the horizontal offset, R6 must be redefined before the upcoming jump at `8c10c770` to `8c0f2da8`.
 
+The file containing textures for the main font, SKFONT.CG, is loaded into memory at `8ccd7ec0`. As the kanji will not be used for translations, their textures can be overwritten with new code and pointed to from the main executable. Addresses for the below hacks begin at the arbitrary location `8cd70000`.
+
 This hack consists of a jump from `8c10c754` to a subroutine that makes extra register writes before the instructions that write text box properties to memory. It is recommended to change the horizontal offset while keeping the character size unchanged, and create new tiles that use the left side for the glyph.
 Address | Default value | Remarks
 --------|---------------|--------
-`8c0bba6c`|`0x1A`|Character horizontal size
-`8c0bba72`|`0x1A`|Character vertical size
-`8c0bba7c`|`0x1C`|Character horizontal offset
-`8c0bba82`|`0x1C`|Line height
+`8cd70002`|`0x1A`|Character horizontal size
+`8cd70008`|`0x1A`|Character vertical size
+`8cd70012`|`0x1C`|Character horizontal offset
+`8cd70018`|`0x1C`|Line height
 ```asm
         8c10c754 01 d0           mov.l      ->set_text_props_sub,r0                          = 8c0bba6a
         8c10c756 2b 40           jmp        @r0                                              
@@ -60,32 +62,33 @@ Address | Default value | Remarks
         8c10c75a 00              ??         00h
         8c10c75b 00              ??         00h
                              PTR_set_text_props_sub_8c10c75c                 XREF[1]:     8c10c754(R)  
-        8c10c75c 6a ba 0b 8c     addr       set_text_props_sub
+        8c10c75c 00 00 d7 8c     addr       set_text_props_sub
 
         ...
 
-                             set_text_props_sub                              XREF[1]:     8c10c75c(*)  
-        8c0bba6a 2c e0           mov        #0x2c,r0
-        8c0bba6c 0e e1           mov        #0x1a,r1                                         ; Set character h.size
-        8c0bba6e 14 03           mov.b      r1,@(r0,r3)
-        8c0bba70 2d e0           mov        #0x2d,r0
-        8c0bba72 1a e1           mov        #0x1a,r1                                         ; Set character v.size
-        8c0bba74 14 03           mov.b      r1,@(r0,r3)
-        8c0bba76 43 60           mov        r4,r0
-        8c0bba78 ee 01           mov.l      @(r0,r14),r1
-        8c0bba7a 2e e0           mov        #0x2e,r0
-        8c0bba7c 0f e6           mov        #0xb,r6                                          ; Override character h.offset
-        8c0bba7e 65 01           mov.w      r6,@(r0,r1)
-        8c0bba80 30 e0           mov        #0x30,r0
-        8c0bba82 1c e6           mov        #0x1c,r6                                         ; Set original v.offset
-        8c0bba84 55 01           mov.w      r5,@(r0,r1)
-        8c0bba86 43 60           mov        r4,r0
-        8c0bba88 ee 04           mov.l      @(r0,r14),r4
-        8c0bba8a 01 d0           mov.l      PTR_LAB_8c0bba90,r0                              = 8c10c770
-        8c0bba8c 2b 40           jmp        @r0=>LAB_8c10c770                                ; Return to set_text_props
-        8c0bba8e 09 00           _nop
-                             PTR_LAB_8c0bba90                                XREF[1]:     8c0bba8a(R)  
-        8c0bba90 70 c7 10 8c     addr       LAB_8c10c770
+                             set_text_props_sub
+        8cd70000 2c e0           mov        #0x2c,r0
+        8cd70002 1a e1           mov        #0x1a,r1                                         ; Set character h.size
+        8cd70004 14 03           mov.b      r1,@(r0,r3)
+        8cd70006 2d e0           mov        #0x2d,r0
+        8cd70008 1a e1           mov        #0x1a,r1                                         ; Set character v.size
+        8cd7000a 14 03           mov.b      r1,@(r0,r3)
+        8cd7000c 43 60           mov        r4,r0
+        8cd7000e ee 01           mov.l      @(r0,r14),r1
+        8cd70010 2e e0           mov        #0x2e,r0
+        8cd70012 0b e6           mov        #0xb,r6                                          ; Set character h.offset
+        8cd70014 65 01           mov.w      r6,@(r0,r1)
+        8cd70016 30 e0           mov        #0x30,r0
+        8cd70018 1c e6           mov        #0x1c,r6                                         ; Override r6 with hardcoded v.offset
+        8cd7001a 55 01           mov.w      r5,@(r0,r1)
+        8cd7001c 43 60           mov        r4,r0
+        8cd7001e ee 04           mov.l      @(r0,r14),r4
+        8cd70020 01 d0           mov.l      PTR_LAB_8cd70028,r0                              = 8c10c770
+        8cd70022 2b 40           jmp        @r0=>LAB_8c10c770                                ; Return to set_text_props
+        8cd70024 09 00           _nop
+        8cd70026 09 00           nop
+                             PTR_LAB_8cd70028                                XREF[1]:     set_text_props_sub:8cd70020(R)  
+        8cd70028 70 c7 10 8c     addr       LAB_8c10c770
 ```
 
 ## Changing Global Text Properties
@@ -132,52 +135,52 @@ Address | Default value | Remarks
         8c0f25a6 00              ??         00h
         8c0f25a7 00              ??         00h
                              PTR_set_text_props_global_sub_8c0f25a8              XREF[1]:     8c0f25a0(R)  
-        8c0f25a8 a0 ba 0b 8c     addr       set_text_props_global
+        8c0f25a8 2c 00 d7 8c     addr       set_text_props_global_sub
 
 ...
 
-                             set_text_props_global                           XREF[2]:     FUN_8c0f254c:8c0f25a2(j), 
-                                                                                          FUN_8c0f254c:8c0f25a8(*)  
-        8c0bbaa0 00 e3           mov        #0x0,r3
-        8c0bbaa2 28 e0           mov        #0x28,r0
-        8c0bbaa4 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbaa6 26 e0           mov        #0x26,r0
-        8c0bbaa8 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbaaa 24 e0           mov        #0x24,r0
-        8c0bbaac 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbaae 2a e0           mov        #0x2a,r0
-        8c0bbab0 07 e1           mov        #0x7,r1
-        8c0bbab2 15 0e           mov.w      r1,@(r0,r14)
-        8c0bbab4 2c e0           mov        #0x2c,r0
-        8c0bbab6 0d e1           mov        #0x1a,r1                                         ; Set character h.size
-        8c0bbab8 14 0e           mov.b      r1,@(r0,r14)
-        8c0bbaba 2d e0           mov        #0x2d,r0
-        8c0bbabc 1a e1           mov        #0x1a,r1                                         ; Set character v.size
-        8c0bbabe 14 0e           mov.b      r1,@(r0,r14)
-        8c0bbac0 2e e0           mov        #0x2e,r0
-        8c0bbac2 0e e1           mov        #0xb,r1                                          ; Override character h.offset
-        8c0bbac4 15 0e           mov.w      r1,@(r0,r14)
-        8c0bbac6 30 e0           mov        #0x30,r0
-        8c0bbac8 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbaca 32 e0           mov        #0x32,r0
-        8c0bbacc 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbace 34 e0           mov        #0x34,r0
-        8c0bbad0 1c e1           mov        #0x1c,r1                                         ; Set original v.offset
-        8c0bbad2 15 0e           mov.w      r1,@(r0,r14)
-        8c0bbad4 38 e0           mov        #0x38,r0
-        8c0bbad6 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbad8 36 e0           mov        #0x36,r0
-        8c0bbada 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbadc 3c e0           mov        #0x3c,r0
-        8c0bbade 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbae0 3a e0           mov        #0x3a,r0
-        8c0bbae2 35 0e           mov.w      r3,@(r0,r14)
-        8c0bbae4 e3 64           mov        r14,r4
-        8c0bbae6 01 d0           mov.l      PTR_LAB_8c0bbaec,r0                              = 8c0f25e2
-        8c0bbae8 2b 40           jmp        @r0=>LAB_8c0f25e2                                ; Return to set_text_props_global
-        8c0bbaea 09 00           _nop
-                             PTR_LAB_8c0bbaec                                XREF[1]:     8c0bbae6(R)  
-        8c0bbaec e2 25 0f 8c     addr       LAB_8c0f25e2
+                             set_text_props_global_sub
+        8cd7002c 00 e3           mov        #0x0,r3
+        8cd7002e 28 e0           mov        #0x28,r0
+        8cd70030 35 0e           mov.w      r3,@(r0,r14)
+        8cd70032 26 e0           mov        #0x26,r0
+        8cd70034 35 0e           mov.w      r3,@(r0,r14)
+        8cd70036 24 e0           mov        #0x24,r0
+        8cd70038 35 0e           mov.w      r3,@(r0,r14)
+        8cd7003a 2a e0           mov        #0x2a,r0
+        8cd7003c 07 e1           mov        #0x7,r1
+        8cd7003e 15 0e           mov.w      r1,@(r0,r14)
+        8cd70040 2c e0           mov        #0x2c,r0
+        8cd70042 1a e1           mov        #0x1a,r1                                         ; Set character h.size
+        8cd70044 14 0e           mov.b      r1,@(r0,r14)
+        8cd70046 2d e0           mov        #0x2d,r0
+        8cd70048 1a e1           mov        #0x1a,r1                                         ; Override character v.size
+        8cd7004a 14 0e           mov.b      r1,@(r0,r14)
+        8cd7004c 2e e0           mov        #0x2e,r0
+        8cd7004e 0b e1           mov        #0xb,r1                                          ; Set character h.offset
+        8cd70050 15 0e           mov.w      r1,@(r0,r14)
+        8cd70052 30 e0           mov        #0x30,r0
+        8cd70054 35 0e           mov.w      r3,@(r0,r14)
+        8cd70056 32 e0           mov        #0x32,r0
+        8cd70058 35 0e           mov.w      r3,@(r0,r14)
+        8cd7005a 34 e0           mov        #0x34,r0
+        8cd7005c 1c e1           mov        #0x1c,r1                                         ; Override character v.offset
+        8cd7005e 15 0e           mov.w      r1,@(r0,r14)
+        8cd70060 38 e0           mov        #0x38,r0
+        8cd70062 35 0e           mov.w      r3,@(r0,r14)
+        8cd70064 36 e0           mov        #0x36,r0
+        8cd70066 35 0e           mov.w      r3,@(r0,r14)
+        8cd70068 3c e0           mov        #0x3c,r0
+        8cd7006a 35 0e           mov.w      r3,@(r0,r14)
+        8cd7006c 3a e0           mov        #0x3a,r0
+        8cd7006e 35 0e           mov.w      r3,@(r0,r14)
+        8cd70070 e3 64           mov        r14,r4
+        8cd70072 01 d0           mov.l      PTR_LAB_8cd70078,r0                              = 8c0f25e2
+        8cd70074 2b 40           jmp        @r0=>LAB_8c0f25e2                                ; Return to set_text_props_global
+        8cd70076 09 00           _nop
+                             PTR_LAB_8cd70078                                XREF[1]:     set_text_props_global_sub:8cd700
+        8cd70078 e2 25 0f 8c     addr       LAB_8c0f25e2
+
 ```
 
 ## Changing LIPS Dialog Text Limits
@@ -205,20 +208,20 @@ Rather than change the calculations to get a larger result, these floating point
         8c1173fc 09 00           _nop                                                       
         8c1173fe 09 00           nop                                                         
                              PTR_get_new_lips_char_limit_8c117400            XREF[1]:     8c1173f8(R)  
-        8c117400 00 bb 0b 8c     addr       get_new_lips_char_limit                          
+        8c117400 7c 00 d7 8c     addr       get_new_lips_char_limit                          
         8c117404 09 00           nop                                                         
 
 ...
 
-                             get_new_lips_char_limit                         XREF[2]:     FUN_8c11738c:8c1173fa(c), 
-                                                                                          FUN_8c11738c:8c117400(*)  
-        8c0bbb00 02 c7           mova       lips_char_limit,r0                               = 38.0
-        8c0bbb02 01 d5           mov.l      PTR_LAB_8c0bbb08,r5                              = 8c117406
-        8c0bbb04 2b 45           jmp        @r5=>LAB_8c117406
-        8c0bbb06 08 f1           _fmov.s    @r0=>lips_char_limit,fr1                         = 38.0
-                             PTR_LAB_8c0bbb08                                XREF[1]:     get_new_lips_char_limit:8c0bbb02
-        8c0bbb08 06 74 11 8c     addr       LAB_8c117406
-                             lips_char_limit                                 XREF[2]:     get_new_lips_char_limit:8c0bbb00
-                                                                                          get_new_lips_char_limit:8c0bbb06
-        8c0bbb0c 00 00 18 42     float      38.0
+                             get_new_lips_char_limit
+        8cd7007c 02 c7           mova       lips_text_limit,r0                               = 38.0
+        8cd7007e 01 d5           mov.l      PTR_LAB_8cd70084,r5                              = 8c117406
+        8cd70080 2b 45           jmp        @r5=>LAB_8c117406
+        8cd70082 08 f1           _fmov.s    @r0=>lips_text_limit,fr1                         = 38.0
+                             PTR_LAB_8cd70084                                XREF[1]:     get_new_lips_char_limit:8cd7007e
+        8cd70084 06 74 11 8c     addr       LAB_8c117406
+                             lips_text_limit                                 XREF[2]:     get_new_lips_char_limit:8cd7007c
+                                                                                          get_new_lips_char_limit:8cd70082
+        8cd70088 00 00 18 42     float      38.0
+
 ```
