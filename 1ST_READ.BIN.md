@@ -22,6 +22,8 @@ Offset | Memory Location | Original Value | Remarks
 `0x226578`|`8c236578`|`00 00 07 43`, 135.0|Normal LIPS dialog box coordinates. Top-left corner, Y coordinate. Copied to `8c1fe178`.
 `0x22657c`|`8c23657c`|`00 00 b2 42`, 89.0|Normal LIPS dialog box coordinates. Top-left corner, X coordinate. Copied to `8c1fe174`.
 
+The file containing textures for the main font, SKFONT.CG, is loaded into memory at `8ccd7ec0`. As the kanji will not be used for translations, their textures can be overwritten with new code and pointed to from the main executable. Addresses for the below hacks begin at the arbitrary location `8cd70000`.
+
 ## Changing Dialogue Box Text Properties
 This routine sets properties for text in dialogue boxes.
 ```asm
@@ -45,8 +47,6 @@ This routine sets properties for text in dialogue boxes.
 This routine will write a value to R1 and copy it to the bytes for horizontal and vertical sizes, creating square characters. Adding an instruction to write to R1 before `8c10c75c 14 03           mov.b      r1,@(r0,r3)` will set the vertical character size. Changing only the first value will create half-width text.
 
 In the same vein, R6 contains the horizontal offset before subsequent characters, which is also used as the line height. To change only the horizontal offset, R6 must be redefined before the upcoming jump at `8c10c770` to `8c0f2da8`.
-
-The file containing textures for the main font, SKFONT.CG, is loaded into memory at `8ccd7ec0`. As the kanji will not be used for translations, their textures can be overwritten with new code and pointed to from the main executable. Addresses for the below hacks begin at the arbitrary location `8cd70000`.
 
 This hack consists of a jump from `8c10c754` to a subroutine that makes extra register writes before the instructions that write text box properties to memory. It is recommended to change the horizontal offset while keeping the character size unchanged, and create new tiles that use the left side for the glyph.
 Address | Default value | Remarks
