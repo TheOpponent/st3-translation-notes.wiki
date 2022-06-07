@@ -10,9 +10,9 @@ Address | Notes
 `8c4c991c` | Pointer to LIP control code currently being executed.
 `8c4c9a28` | Pointer to address of current text character to be written to the text box. Can point to SBX or LIP data.
 `8c5ba700` | Erica score. Trust scores are 2-byte signed integers.
-`8c5ba702` | Erica score (duplicate?).
+`8c5ba702` | Erica score duplicate. This value determines mood.
 `8c5ba720` | Glycine score.
-`8c5ba722` | Glycine score (duplicate?).
+`8c5ba722` | Glycine score duplicate. This value determines mood.
 
 # Text Box Properties
 In the region of `8c4bf200`, the header `ATXT` is written. Relative to this address are properties of the text box, updated on each character draw and when a new line of text is started. Freezing the values for character properties will affect subsequent character draws.
