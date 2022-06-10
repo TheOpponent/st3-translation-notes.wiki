@@ -1,6 +1,7 @@
 **Formats**
 * [SBX/SBN](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-&-SBN-file-format)
 * [LIP file](https://github.com/TheOpponent/st3-translation-notes/wiki/LIP-file-format)
+* [ADCG texture](https://github.com/TheOpponent/st3-translation-notes/wiki/ADCG-textures)
 * [BPV1 container](https://github.com/TheOpponent/st3-translation-notes/wiki/BPV1-textures)
 * [OpOption.bin](https://github.com/TheOpponent/st3-translation-notes/wiki/OpOption.bin)
 
