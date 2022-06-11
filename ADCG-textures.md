@@ -33,6 +33,6 @@ Offset|Length|Description
 
 See [this page](https://github.com/nickworonekin/puyotools/wiki/PVR-Texture#pixel-and-data-formats) for information on PVR pixel and data formats. Some formats contained in these chunks are not supported by current tools.
 
-Following the tables is the PVR texture data for each entry, one after another. The subtextures are typically placed vertically, starting from the top-left corner and going down, then toward the right. Most textures begin at (0,0), but textures that do not use the full screen will begin lower on the screen and thus contain fewer textures. 
+Following the tables is the PVR texture data for each entry, one after another. The subtextures are typically placed vertically, starting from the top-left corner and going down, then toward the right. Most textures begin at (0,0), but textures that do not use the full screen will begin lower on the screen and thus contain fewer subtextures. 
 
 These textures can be edited by extracting the PVR textures based on the information on the header, weaving them into a full image, and then editing the image and reconstructing it back into the original arrangement of subtextures from the original `ADCG` header and compressing it. The compressed chunk can then be pasted over the original location, and any leftover data from the previous chunk overwritten with `00`.
