@@ -6,5 +6,13 @@
 * [OpOption.bin](https://github.com/TheOpponent/st3-translation-notes/wiki/OpOption.bin)
 
 **Translation Instructions**
+- Extracting assets
+- Ghidra setup
+- Script files
+- Custom font tiles
 - [ASM hacks](https://github.com/TheOpponent/st3-translation-notes/wiki/1ST_READ.BIN)
 - [Map labels](https://github.com/TheOpponent/st3-translation-notes/wiki/Translating-map-labels)
+- Editing compressed graphics
+- SRPG strings
+- Menu strings
+- Video encoding
