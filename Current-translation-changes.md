@@ -14,12 +14,43 @@ This page lists changes to files made by the English translation currently in pr
   * Original: 18, calculated by division of dialog box width
   * Changed: 36, hardcoded
 # Changed Tiles
-* `0x8fea`, character code `81AE`
-  * New: "Atk"
-* `0x913c`, character code `81AF`
-  * New: "Def"
-* `0x928e`, character code `81B0`
-  * New: "Mov"
+Font Offset | Code | Old | New
+------------|------|-----|----
+`0x8fea`|`81ae`| | Atk
+`0x913c`|`81af`| | Def
+`0x928e`|`81b0`| | Mov
+`0x113f2`|`829f`| ぁ | À
+`0x11544`|`82a0`| あ | Â
+`0x11696`|`82a1`|い|Ä
+`0x117e8`|`82a2`|ぃ|Æ
+`0x1193a`|`82a3`|う|Ç
+`0x11a8c`|`82a4`|ぅ|È
+`0x11bde`|`82a5`|え|É
+`0x11d30`|`82a6`|ぇ|Ê
+`0x11e82`|`82a7`|お|Ë
+`0x11fd4`|`82a8`|ぉ|Î
+`0x12126`|`82a9`|か|Ï
+`0x12278`|`82aa`|が|Ô
+`0x123ca`|`82ab`|き|Œ
+`0x1251c`|`82ac`|ぎ|Ù
+`0x1266e`|`82ad`|く|Û
+`0x127c0`|`82ae`|ぐ|Ü
+`0x12912`|`82af`|け|à
+`0x12a64`|`82b0`|げ|â
+`0x12bb6`|`82b1`|ご|ä
+`0x12d08`|`82b2`|さ|æ
+`0x12e5a`|`82b3`|ざ|ç
+`0x12fac`|`82b4`|し|è
+`0x130fe`|`82b5`|じ|é
+`0x13250`|`82b6`|す|ê
+`0x133a2`|`82b7`|ず|ë
+`0x134f4`|`82b8`|せ|î
+`0x13646`|`82b9`|ぜ|ï
+`0x13798`|`82ba`|そ|ô
+`0x138ea`|`82bb`|ぞ|œ
+`0x13a3c`|`82bc`|た|ù
+`0x13b8e`|`82bd`|だ|û
+`0x1ece0`|`82be`|ち|ü
 # Changed Strings
 ## ADVDATA/EYECATCH/EYECATCH.BIN
 The strings at `0x11787` were changed to use the new "Atk", "Def", and "Mov" tiles in place of the original kanji.
