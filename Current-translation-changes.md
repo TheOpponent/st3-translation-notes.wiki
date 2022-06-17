@@ -16,11 +16,11 @@ This page lists changes to files made by the English translation currently in pr
 # Changed Tiles
 Font Offset | Code | Old | New
 ------------|------|-----|----
-`0x8fea`|`81ae`| | Atk
-`0x913c`|`81af`| | Def
-`0x928e`|`81b0`| | Mov
-`0x113f2`|`829f`| ぁ | À
-`0x11544`|`82a0`| あ | Â
+`0x8fea`|`81ae`|薔|Atk
+`0x913c`|`81af`|薇|Def
+`0x928e`|`81b0`|曰|Mov
+`0x113f2`|`829f`|ぁ|À
+`0x11544`|`82a0`|あ|Â
 `0x11696`|`82a1`|い|Ä
 `0x117e8`|`82a2`|ぃ|Æ
 `0x1193a`|`82a3`|う|Ç
