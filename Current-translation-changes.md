@@ -16,10 +16,10 @@ This page lists changes to files made by the English translation currently in pr
 # Changed Tiles
 * `0x8fea`, character code `81AE`
   * New: "Atk"
-* `0x913c`
-  * New: "Def", character code `81AF`
-* `0x928e`
-  * New: "Mov", character code `81B0`
+* `0x913c`, character code `81AF`
+  * New: "Def"
+* `0x928e`, character code `81B0`
+  * New: "Mov"
 # Changed Strings
 ## ADVDATA/EYECATCH/EYECATCH.BIN
 The strings at `0x11787` were changed to use the new "Atk", "Def", and "Mov" tiles in place of the original kanji.
