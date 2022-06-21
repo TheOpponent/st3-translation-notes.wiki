@@ -13,6 +13,9 @@ This page lists changes to files made by the English translation currently in pr
 * LIPS character limit:
   * Original: 18, calculated by division of dialog box width
   * Changed: 36, hardcoded
+* System message dialog character limit (used in save data management screens):
+  * Original: 16
+  * Changed: 33
 # Changed Tiles
 Font Offset | Code | Old | New
 ------------|------|-----|----
