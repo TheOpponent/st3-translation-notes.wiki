@@ -1,7 +1,7 @@
 Most strings for labels for map locations are written into 1ST_READ.BIN, while others are found in chapter script files.
 
 ## Editing labels in 1ST_READ.BIN
-The properties map labels that do not change throughout the game are located in 1ST_READ.BIN. Their properties are described in consecutive chunks of data.
+The map labels that do not change throughout the game are located in 1ST_READ.BIN. Their properties are described in consecutive chunks of data.
 
 ### Map label table locations
 Address | Description
