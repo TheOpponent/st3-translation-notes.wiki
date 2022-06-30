@@ -54,6 +54,18 @@ Font Offset | Code | Old | New
 `0x13a3c`|`82bc`|た|ù
 `0x13b8e`|`82bd`|だ|û
 `0x1ece0`|`82be`|ち|ü
+
+## Map label translations
+Starting at `0x28998`, ten tiles (3380 bytes) are used for translations of map labels defined in script files. Leftover tiles are allotted—but unused in the English translation—for the benefit of potential non-English translators. Labels are translated in the order they appear in-game.
+Font Offset | Code | Old Characters | Original Label
+------------|------|-----|-----------------
+`0x28998`|`889e`|亜唖娃阿哀愛挨姶逢葵|エレベーターへ
+`0x296cc`|`88a8`|茜穐悪握渥旭葦芦鯵梓|道具室
+`0x2a400`|`88b2`|圧斡扱宛姐虻飴絢綾鮎|街　へ
+`0x2b134`|`88bc`|或粟袷安庵按暗案闇鞍|シャノワールへ
+`0x2be68`|`88c6`|杏以伊位依偉囲夷委威|墓　地
+`0x2cb9c`|`88d0`|尉惟意慰易椅為畏異移|？？？
+
 # Changed Strings
 ## ADVDATA/EYECATCH/EYECATCH.BIN
 The strings at `0x11787` were changed to use the new "Atk", "Def", and "Mov" tiles in place of the original kanji.
