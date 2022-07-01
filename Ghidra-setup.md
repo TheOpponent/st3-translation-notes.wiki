@@ -20,6 +20,6 @@ As you make changes, it is recommended that you save different copies of 1ST_REA
 
 ## Additional Resources
 - [Ghidra Cheat Sheet](https://ghidra-sre.org/CheatSheet.html)
-- [SH7014 Programming Manual](https://fdocuments.net/document/dreamcast-sh4-program-manual.html?page=1)
+- [SH7091 Programming Manual](https://fdocuments.net/document/dreamcast-sh4-program-manual.html?page=1)
 - [Renesas SH Instruction Set Summary](http://www.shared-ptr.com/sh_insns.html)
 - [Dreamcast Wiki: Useful programming tips](https://dreamcast.wiki/Useful_programming_tips)
