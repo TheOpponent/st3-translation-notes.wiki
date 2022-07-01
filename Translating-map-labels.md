@@ -27,7 +27,12 @@ The default strings change the text size to 22 and the character offset to 24. S
 
 To edit this label, write a new string into a free location, change the pointer to that location, and change the label graphic width accordingly.
 
-### Demul and Cheat Engine
+## Requirements
+- [Demul](http://demul.emulation64.com/downloads/) and required Dreamcast BIOS files
+- [Cheat Engine](https://www.cheatengine.org/downloads.php)
+
+***
+
 1. Use Demul to play the game until a map screen is reached. 
 2. Open the Demul process in Cheat Engine and open the memory viewer. After opening the memory viewer, open a new window. Each will be used to access the pointers and the locations of new strings.
 3. Point the in-game map cursor to a hotspot to reveal the label.
