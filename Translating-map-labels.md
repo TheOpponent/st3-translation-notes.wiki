@@ -29,7 +29,7 @@ To edit this label, write a new string into a free location, change the pointer 
 
 ***
 
-1. Use Demul to play the game until a map screen is reached. 
+1. Use Demul to play the game until a map screen is reached. Save a state at this point.
 2. Point the in-game map cursor to a hotspot to reveal the label.
 3. Open the Demul process in Cheat Engine and open the Memory Viewer.
 4. In the Memory Viewer, navigate to the applicable memory region in the table above, minus `60000000`, e.g. `2c2028e4` for the pointer in the table for the label "@fs22,22@fm24,0}ポーチ" in Les Chattes Noires. 
