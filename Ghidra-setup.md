@@ -14,6 +14,6 @@ After extracting assets:
 2. Install the modified ghidra_sdc_ldr extension zip in Ghidra by opening **File > Install Extension...** and clicking the green + button at the top of the window.
 3. Create a new Ghidra non-shared project and import **1ST_READ.BIN**. For the Language, select "**SuperH4, default, 32, little, default**". The description should read "**SuperH-4(a) (SH4) little endian**". Click the Options button and set the Base Address to `8c010000`.
 4. Open 1ST_READ.BIN by double clicking it. Begin auto analysis with the default settings when prompted. After the analysis is complete, save the file.
-5. Repeat step 5 with **SKFONT.CG**, but use a Base Address of `8ccd7ec0`. Do not perform auto analysis, as it contains no code.
+5. Repeat steps 4 and 5 with **SKFONT.CG**, but use a Base Address of `8ccd7ec0`. Do not perform auto analysis, as it contains no code.
 
 As you make changes, it is recommended that you save different copies of 1ST_READ.BIN with different names rather than save over the initial copy. Use a naming scheme such as the current date to keep track of changes.
