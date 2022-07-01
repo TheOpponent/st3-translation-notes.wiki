@@ -7,7 +7,7 @@
 * [OpOption.bin](https://github.com/TheOpponent/st3-translation-notes/wiki/OpOption.bin)
 
 **Translation Instructions**
-- Extracting assets
+- [Extracting assets](https://github.com/TheOpponent/st3-translation-notes/wiki/Extracting-assets)
 - [Ghidra setup](https://github.com/TheOpponent/st3-translation-notes/wiki/Ghidra-setup)
 - Script files
 - Custom font tiles
