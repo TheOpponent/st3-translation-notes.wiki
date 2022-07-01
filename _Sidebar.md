@@ -6,12 +6,15 @@
 * [BPV1 container](https://github.com/TheOpponent/st3-translation-notes/wiki/BPV1-textures)
 * [OpOption.bin](https://github.com/TheOpponent/st3-translation-notes/wiki/OpOption.bin)
 
+**English translation technical details**
+- [ASM hacks](https://github.com/TheOpponent/st3-translation-notes/wiki/1ST_READ.BIN)
+- [List of changes](https://github.com/TheOpponent/st3-translation-notes/wiki/Current-translation-changes)
+
 **Translation Instructions**
 - [Extracting assets](https://github.com/TheOpponent/st3-translation-notes/wiki/Extracting-assets)
 - [Ghidra setup](https://github.com/TheOpponent/st3-translation-notes/wiki/Ghidra-setup)
 - Script files
 - Custom font tiles
-- [ASM hacks](https://github.com/TheOpponent/st3-translation-notes/wiki/1ST_READ.BIN)
 - [Map labels](https://github.com/TheOpponent/st3-translation-notes/wiki/Translating-map-labels)
 - Editing compressed graphics
 - SRPG strings
