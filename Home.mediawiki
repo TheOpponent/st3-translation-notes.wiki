@@ -1,0 +1,4 @@
+:''"If you need the right tools, invent them."''
+::''- Scott Dolph''
+
+The current state of Dreamcast hacking and reverse engineering is less advanced than other consoles, due in part to a lack of a viable emulator with wide game compatibility and debugging tools. This wiki aims to document the formats and processes used by the Taisho Romanization to modify the assets of Sakura Taisen 3 for translation purposes, and to assist those interested in translating to non-English languages in using their work as a base.
