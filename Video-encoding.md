@@ -13,6 +13,7 @@ Adding subtitles to video files using [Aegisub](https://github.com/Aegisub/Aegis
 1. Extract the video files from Sakura Taisen 3. They are found in the **SFDDATA** directory in the Dreamcast version and in the **MOVDATA** directory in the PC version.
 2. Encode new videos with subtitles burned in as **AVI** files. If you have a large amount of free hard disk space, you can use a lossless video codec such as **[huffyuv](https://www.videohelp.com/software/HuffYUV)** as an intermediate codec to preserve video quality, and **Linear PCM** to preserve audio quality.
 3. Ensure that your encoded video has an **audio sample rate of 22050Hz** before loading it in SEGA Dreamcast Movie Creator. If you are using video files from the PC conversion, this downsampling will be necessary.
+4. Install the SEGA Dreamcast Movie Creator. After installing, [set its compatibility mode](https://support.microsoft.com/en-us/windows/make-older-apps-or-programs-compatible-with-windows-10-783d6dd7-b439-bdb0-0490-54eea0f45938) to **Windows 98 / Windows Me**.
 4. In **SEGA Dreamcast Movie Creator**, open the edited video. In the Output File section, select the following options:
     - File Name: Select the path of your working copy of the disc files.
     - Type: **Sofdec Data (.sfd)**
