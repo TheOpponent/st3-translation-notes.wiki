@@ -16,4 +16,4 @@
 - Editing compressed graphics
 - SRPG strings
 - Menu strings
-- Video encoding
+- [Video encoding](https://github.com/TheOpponent/st3-translation-notes/wiki/Video-encoding)
