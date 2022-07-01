@@ -27,16 +27,12 @@ The default strings change the text size to 22 and the character offset to 24. S
 
 To edit this label, write a new string into a free location, change the pointer to that location, and change the label graphic width accordingly.
 
-## Requirements
-- [Demul](http://demul.emulation64.com/downloads/) and required Dreamcast BIOS files
-- [Cheat Engine](https://www.cheatengine.org/downloads.php)
-
 ***
 
 1. Use Demul to play the game until a map screen is reached. 
-2. Open the Demul process in Cheat Engine and open the memory viewer. After opening the memory viewer, open a new window. Each will be used to access the pointers and the locations of new strings.
-3. Point the in-game map cursor to a hotspot to reveal the label.
-4. Navigate to the address of the corresponding pointer as exposed by Ghidra, minus `60000000`, e.g. `2c2028e4` for the pointer in the table for the label "@fs22,22@fm24,0}ポーチ" in Les Chattes Noires.
+2. Point the in-game map cursor to a hotspot to reveal the label.
+3. Open the Demul process in Cheat Engine and open the Memory Viewer.
+4. In the Memory Viewer, navigate to the applicable memory region in the table above, minus `60000000`, e.g. `2c2028e4` for the pointer in the table for the label "@fs22,22@fm24,0}ポーチ" in Les Chattes Noires. 
 5. In Cheat Engine, change the pointer to the address of the new string in little-endian order, e.g. `00 0c da 8c`. Changes will occur immediately.
     - If you have not yet updated the string, navigate to the destination of the new string, e.g. `2cda0c00` (`0xc8d40` in SKFONT.CG), and paste the encoded string bytes into the memory viewer.
 6. The four bytes before the pointer are the label width. Select the first byte and use the `+` and `-` keys on the keyboard to adjust the label width until the text is centered. The graphic will change size to accommodate the width as it is updated.
