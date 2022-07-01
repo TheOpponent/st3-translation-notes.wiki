@@ -8,7 +8,7 @@
 
 **Translation Instructions**
 - Extracting assets
-- Ghidra setup
+- [Ghidra setup](https://github.com/TheOpponent/st3-translation-notes/wiki/Ghidra-setup)
 - Script files
 - Custom font tiles
 - [ASM hacks](https://github.com/TheOpponent/st3-translation-notes/wiki/1ST_READ.BIN)
