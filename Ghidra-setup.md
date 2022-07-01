@@ -6,6 +6,8 @@ Hacking and disassembly is done with [Ghidra](https://ghidra-sre.org) and its ex
 
 Though Ghidra 10.0.4 is known to contain the log4j vulnerability, it is the most recent version that can support ghidra_sdc_ldr, which is required to load Dreamcast binaries. ghidra_sdc_ldr targeted version 10.0, but modifying the properties file will allow it to be loaded in the latest 10.0.x version of Ghidra.
 
+***
+
 After extracting assets:
 1. Follow the [instructions to install Ghidra](https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_10.0.4_build/GhidraDocs/InstallationGuide.html) on your system.
 2. After downloading **ghidra_sdc_ldr**, extract **ghidra_sdc_ldr/extension.properties** and open it in a text editor. Change the **version=10.0** line to **version=10.0.4**, and replace the original file in the copy of ghidra_sdc_ldr you downloaded.
