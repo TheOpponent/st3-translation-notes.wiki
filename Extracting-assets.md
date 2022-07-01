@@ -14,3 +14,4 @@ Extracting files from the disc image first requires that the image is in GDI for
 4. In the left sidebar, right-click on **IP.BIN** and extract it to the directory.
 5. Right-click on the ISO entry under IP.BIN and select **Extract content of \ to...** Create a new directory named **data** in the same directory that IP.BIN was extracted to.
 6. Repeat this process with the other discs.
+7. Make duplicate copies of all of the directories of extracted files. One copy will be your backups of the original files. The other is your working copy, on which you will do all editing and disc rebuilding.
