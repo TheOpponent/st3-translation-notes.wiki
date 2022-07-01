@@ -13,6 +13,7 @@ After extracting assets:
 2. After downloading **ghidra_sdc_ldr**, extract **ghidra_sdc_ldr/extension.properties** and open it in a text editor. Change the **version=10.0** line to **version=10.0.4**, and replace the original file in the copy of ghidra_sdc_ldr you downloaded.
 2. Install the modified ghidra_sdc_ldr extension zip in Ghidra by opening **File > Install Extension...** and clicking the green + button at the top of the window.
 3. Create a new Ghidra non-shared project and import **1ST_READ.BIN**. For the Language, select "**SuperH4, default, 32, little, default**". The description should read "**SuperH-4(a) (SH4) little endian**". Click the Options button and set the Base Address to `8c010000`.
+
 ![0005151](https://user-images.githubusercontent.com/8432212/176923239-b8c4f964-b79d-4f0e-b1af-a290ce241dec.png)
 ![0005152](https://user-images.githubusercontent.com/8432212/176923479-7e51e96b-a601-4eea-8a12-935fc721693c.png)
 4. Open 1ST_READ.BIN by double clicking it. Begin auto analysis with the default settings when prompted. After the analysis is complete, save the file.
