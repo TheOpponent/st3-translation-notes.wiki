@@ -2,3 +2,8 @@
 ::''- Scott Dolph''
 
 The current state of Dreamcast hacking and reverse engineering is less advanced than other consoles, due in part to a lack of a viable emulator with wide game compatibility and debugging tools. Most emulators available as of July 2022 have only one or the other, and the few that have both either do not support Sakura Taisen 3 or have incomplete debugging tools. For the purpose of researching, hacking, and translating this game, a suite of external tools are used in place of integrated emulator debuggers. This wiki aims to document the formats and processes used by the Taisho Romanization to modify the assets of Sakura Taisen 3 for translation purposes, and to assist those interested in translating to non-English languages in using their work as a base.
+
+=Acknowledgments=
+This project was made possible with guidance from [https://github.com/DerekPascarella DerekPascarella], the [https://www.dreamcast-talk.com/forum/index.php Dreamcast-Talk] modification community, and the [https://www.segasaturnshiro.com SHIRO Media Group] Discord community. Their prior research into Dreamcast hacking and alternative methods for debugging were instrumental in beginning work on editing text parameters and graphical data. 
+
+The initial research into the primary script format by [https://chief--net-ru.translate.goog/forum/topic.php?forum=2&topic=77&_x_tr_sch=http&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp ZetpeR] on the Chief-Net forum was the catalyst for technical work on the English translation, and much of the code in this repository is an expansion of their initial scripts for extracting text.
