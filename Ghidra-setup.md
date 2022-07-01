@@ -1,4 +1,4 @@
-Hacking and disassembly is done with [Ghidra](https://ghidra-sre.org) and its extensions for the SuperH4 architecture. This process will need to be done only once, as 1ST_READ.BIN and SKFONT.CG are identical across all discs.
+Hacking and disassembly is done with [Ghidra](https://ghidra-sre.org) and its extensions for the SuperH4 architecture. This setup procedure will need to be done only once, as 1ST_READ.BIN and SKFONT.CG are identical across all discs.
 
 ## Requirements
 - [Ghidra version 10.0.4](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_10.0.4_build)
