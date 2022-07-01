@@ -5,7 +5,7 @@ Information on the PVR format is documented at https://github.com/nickworonekin/
 ## Header
 Before an `ADCG` chunk, there may be an 8-byte sequence consisting of `AGR1` or `AGR2` followed by 4 `00` bytes.
 
-The first 16 bytes consist of the following:
+The first 32 bytes consist of the following:
 Offset|Length|Description
 ------|------|-----------
 `0x0` | 4 | The signature `41 44 43 47`, or `ADCG` in ASCII
