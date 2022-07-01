@@ -6,6 +6,8 @@ Extracting files from the disc image first requires that the image is in GDI for
   - [gdidrop](https://github.com/feyris-tan/gdidrop) (Windows)
   - [gdi-utils](https://github.com/SONIC3D/gdi-utils) (Multi-platform; uses node.js)
 
+***
+
 1. If your Sakura Taisen 3 disc images are in BIN/CUE format, use one of the tools above to convert them to GDI/BIN/RAW format.
 2. In **GD-ROM Explorer**, open the **disc.gdi** file.
 3. Create a new directory into which the files will be extracted.
