@@ -17,3 +17,9 @@ After extracting assets:
 5. Repeat steps 4 and 5 with **SKFONT.CG**, but use a Base Address of `8ccd7ec0`. Do not perform auto analysis, as it contains no code.
 
 As you make changes, it is recommended that you save different copies of 1ST_READ.BIN with different names rather than save over the initial copy. Use a naming scheme such as the current date to keep track of changes.
+
+## Additional Resources
+- [Ghidra Cheat Sheet](https://ghidra-sre.org/CheatSheet.html)
+- [SH7014 Programming Manual](https://fdocuments.net/document/dreamcast-sh4-program-manual.html?page=1)
+- [Renesas SH Instruction Set Summary](http://www.shared-ptr.com/sh_insns.html)
+- [Dreamcast Wiki: Useful programming tips](https://dreamcast.wiki/Useful_programming_tips)
