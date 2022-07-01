@@ -1,0 +1,17 @@
+Hacking and disassembly is done with [Ghidra](https://ghidra-sre.org) and its extensions for the SuperH4 architecture.
+
+## Requirements
+- [Ghidra version 10.0.4](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_10.0.4_build)
+- [ghidra_sdc_ldr](https://github.com/lab313ru/ghidra_sdc_ldr)
+
+Though Ghidra 10.0.4 is known to contain the log4j vulnerability, it is the most recent version that can support ghidra_sdc_ldr, which is required to load Dreamcast binaries. ghidra_sdc_ldr targeted version 10.0, but modifying the properties file will allow it to be loaded in the latest 10.0.x version of Ghidra.
+
+After extracting assets:
+1. Follow the [instructions to install Ghidra](https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_10.0.4_build/GhidraDocs/InstallationGuide.html) on your system.
+2. After downloading **ghidra_sdc_ldr**, extract **ghidra_sdc_ldr/extension.properties** and open it in a text editor. Change the **version=10.0** line to **version=10.0.4**, and replace the original file in the copy of ghidra_sdc_ldr you downloaded.
+2. Install the modified ghidra_sdc_ldr extension zip in Ghidra by opening **File > Install Extension...** and clicking the green + button at the top of the window.
+3. Create a new Ghidra non-shared project and import **1ST_READ.BIN**. For the Language, select "**SuperH4, default, 32, little, default**". The description should read "**SuperH-4(a) (SH4) little endian**". Click the Options button and set the Base Address to `8c010000`.
+4. Open 1ST_READ.BIN by double clicking it. Begin auto analysis with the default settings when prompted. After the analysis is complete, save the file.
+5. Repeat step 1 with **SKFONT.CG**, but use a Base Address of `8ccd7ec0`. Do not perform auto analysis, as it contains no code.
+
+As you make changes, it is recommended that you save different copies of 1ST_READ.BIN with different names rather than save over the initial copy. Use a naming scheme such as the current date to keep track of changes.
