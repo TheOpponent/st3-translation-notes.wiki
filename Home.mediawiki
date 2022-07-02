@@ -7,3 +7,6 @@ The current state of Dreamcast hacking and reverse engineering is less advanced 
 This project was made possible with guidance from [https://github.com/DerekPascarella DerekPascarella], the [https://www.dreamcast-talk.com/forum/index.php Dreamcast-Talk] modification community, and the [https://www.segasaturnshiro.com SHIRO Media Group] Discord community. Their prior research into Dreamcast hacking and alternative methods for debugging were instrumental in beginning work on editing text parameters and graphical data. 
 
 The initial research into the primary script format by [https://chief--net-ru.translate.goog/forum/topic.php?forum=2&topic=77&_x_tr_sch=http&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp ZetpeR] on the Chief-Net forum was the catalyst for technical work on the English translation, and much of the code in this repository is an expansion of their initial scripts for extracting text.
+
+=License=
+Like the original code in this repository, this wiki is in the public domain ([https://creativecommons.org/publicdomain/zero/1.0/ CC0]).
