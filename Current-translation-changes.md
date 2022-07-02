@@ -6,6 +6,9 @@ This page lists changes to files made by the English translation currently in pr
 * Team Status name labels: Bodoni MT Condensed
 * SRPG menu: FOT-MatisseV Pro
 * SRPG action bar labels: Century Gothic bold
+* Place name/enemy unit introduction labels:
+  * Name: Vivaldi
+  * Subtitle: Calisto MT
 
 # Changed Text Properties
 * Text box character limit:
