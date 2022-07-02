@@ -1,5 +1,12 @@
 This page lists changes to files made by the English translation currently in progress by the Taisho Romanization. All content in this page is subject to change.
 
+# Fonts
+* Primary font: [Kosugi Maru](https://fonts.google.com/specimen/Kosugi+Maru)
+  * Accented letters are not included in this font. This project uses custom-made accented letters created by combining the included diacritic marks with English letters. The letter Ç uses the cedilla from MS Gothic.
+* Team Status name labels: Bodoni MT Condensed
+* SRPG menu: FOT-MatisseV Pro
+* SRPG action bar labels: Century Gothic bold
+
 # Changed Text Properties
 * Text box character limit:
   * Original: 16 (includes line break)
