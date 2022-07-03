@@ -4,7 +4,7 @@ This page lists changes to files made by the English translation currently in pr
 * Primary font: [Kosugi Maru](https://fonts.google.com/specimen/Kosugi+Maru)
   * Accented letters are not included in this font. This project uses custom-made accented letters created by combining the included diacritic marks with English letters. The letter Ç uses the cedilla from MS Gothic.
 * Team Status name labels: Bodoni MT Condensed
-* SRPG menu: FOT-MatisseV Pro
+* SRPG menu: [Shippori Mincho](https://fonts.google.com/specimen/Shippori+Mincho)
 * SRPG action bar labels: Century Gothic bold
 * Place name/enemy unit introduction labels:
   * Name: Vivaldi
