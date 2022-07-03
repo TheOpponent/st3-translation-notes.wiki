@@ -20,10 +20,16 @@ Adding subtitles to video files using [Aegisub](https://github.com/Aegisub/Aegis
     - **30** fps
     - **320 x 480** Pixel
     - Audio: **22050** Hz, **Stereo** channel
+
+![0005173](https://user-images.githubusercontent.com/8432212/177050848-852634d1-55d4-4d1a-97c4-10727bb6fb06.png)
+
 5. Click on the **Special Processing...** button and select the following options:
     - Crop Processing: **None**
     - Interlace Processing: Options: **None**
     - Resizing: Options: **High-Quality (Interpolation)**
+
+![0005174](https://user-images.githubusercontent.com/8432212/177050856-1996c2dc-93fc-4945-bf9a-c5c35f3bebae.png)
+
 6. Click on the **Advanced Settings...** button and select the following options:
     - MPEG1 Parameters:
       - Quantizer Matrix: **CG/Animation**
@@ -35,4 +41,7 @@ Adding subtitles to video files using [Aegisub](https://github.com/Aegisub/Aegis
       - Video Filter: **None**
       - Color Tone Correction: **Dreamcast**
     - Temporary File Setting: Both options **unchecked**
+
+![0005175](https://user-images.githubusercontent.com/8432212/177050864-2bf64678-60b5-4806-a161-66f556d4b549.png)
+
 7. Start encoding.
