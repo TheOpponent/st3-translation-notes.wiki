@@ -25,7 +25,7 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     - LIPS choices: 36 characters
     - Analog LIPS prompt: 30 characters
 
-    Line breaking is done automatically by the Python scripts. To manually break lines, insert a single backslash `\` between words: `Manual \ line break`.
+    In the original scripts, two forward slashes `//` represent line breaks. Line breaking of the translated text is done automatically by the Python scripts. To manually break lines, insert two forward slashes `//` or a single backslash `\` between words: `Manual \ line break`.
 
     For voiced dialogue, the text in the SBX and SBN files are not used by the game. Instead, the corresponding string in the LIP files are used. These CSV files contain five fields in each line:
     - Voice file ID
