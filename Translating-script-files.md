@@ -1,6 +1,6 @@
 The scripts **read_sbx.py** and **read_lip.py** will parse the script files and create CSV files that can be edited and used to create translated script files using **write_sbx.py** and **write_lip.py**. These Python scripts will read SBX, SBN, and LIP files in the **source** directory and create the CSV files in the **translate** directory. Edit these files with your translations, then run the **write** Python scripts to create translated files in the **output** directory. The scripts will also copy the CSV files into a **backups** directory, for your convenience.
 
-The CSV files use the pipe character `|` as a delimiter, as it is not used in the scripts. When importing the CSV files into a spreadsheet program, you will need to define it as a custom delimiter.
+The CSV files use the pipe character `|` as a delimiter, as it is not used in the scripts. When importing the CSV files into a spreadsheet program, you will need to define it as a custom delimiter. The pipe character was selected as the delimiter as commas cannot be used due to their common use in translated text, and tab characters cause conflicts with the lip movement command bytes in the LIP files.
 
 ## Requirements
 - read_sbx.py, read_lip.py, write_sbx.py, write_lip.py from this repository
