@@ -41,12 +41,15 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
 5. Replace the files in your working copy of the disc image with the output files and rebuild the image.
 
 # Using Google Sheets for Translation
-To collaborate with other translators, consider using Google Sheets to share the CSV files. The CSV files can be imported and extra columns and formatting used for annotations. If you have access to the Google Sheets API (for example, using [gspread](https://docs.gspread.org/en/latest/)), more advanced localization practices are possible, such as:
+To collaborate with other translators, consider using Google Sheets to share the CSV files. The CSV files can be imported and extra columns and formatting added for annotations. With these features and access to the Google Sheets API (for example, using [gspread](https://docs.gspread.org/en/latest/)), more advanced localization practices are possible, such as:
 - Multiple columns for translated text, selecting only the rightmost column that contains translated text (and keeping the Japanese text where no translations are written) in API calls
 - Calculating the length of a translated line automatically to check for overflows using `LEN()` and `LOOKUP()`
 - Using filters to show only rows where the Type column is equal to `dialogue`
 - Notes columns for communication between translators and editors that are ignored in the download
+- Keeping track of individual translation changes using the per-cell edit history feature
+- Keeping track of translation authorship per section or sheet using color-coding and/or extra columns
 
+Line breaks can be inserted using **Ctrl-Enter**, which will be reflected in the downloaded sheets, the same as manual line breaks with backslash `\`.
 
 As an example, the columns for a sheet containing the data from a CSV file derived from an SBX script can be arranged as follows:
 
@@ -82,3 +85,12 @@ with open("output.csv","w",encoding="utf8") as file:
 ```
 
 Different columns will be needed for the additional fields of the LIP files, and the Python script changed accordingly.
+
+## Calculating line length
+This formula will calculate the length of one of the five English columns in the above column layout:
+
+```
+=IFNA(LEN(LOOKUP(1,ARRAYFORMULA(1/(F2:J2<>"")),F2:J2)))
+```
+
+Insert this formula into row 2 and autofill it into the rest of the column. Optionally, apply conditional formatting in this column to highlight results greater than 111 (37 * 3). Keep in mind that this formula does not account for line breaks that are done by the Python scripts, so it is only a preliminary indicator of potential line breaks.
