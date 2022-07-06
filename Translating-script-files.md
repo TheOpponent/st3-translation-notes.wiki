@@ -37,7 +37,7 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     Edit only the text for voiced lines. The character limit for normal dialogue above applies to voiced lines as well. All other data must not be changed, as they are required for **write_lip.py** to repack the LIP files.
 
     There is currently no known method to further classify lines as unvoiced/voiced dialogue or LIPS text, or to indicate the speaking character, so you will need to observe how each string is presented in-game as you edit.
-4. After editing CSV files, run **write_sbx.py** and **write_lip.py**. The files will be written into the **output** directory. Line break overflows are detected by these scripts and written into console output. If this occurs, correct the lines as instructed and run the Python program again until no warnings remain.
+4. After editing CSV files, run **write_sbx.py** and **write_lip.py**. The files will be written into the **output** directory. Line break overflows are detected by these programs and written into console output. If this occurs, correct the lines as instructed and run the Python program again until no warnings remain.
 5. Replace the files in your working copy of the disc image with the output files and rebuild the image.
 
 # Using Google Sheets for Translation
@@ -84,7 +84,7 @@ with open("output.csv","w",encoding="utf8") as file:
     file.write(output)
 ```
 
-The output of this script can be renamed and used directly with **write_sbx.py**.
+The output of this program can be renamed and used directly with **write_sbx.py**.
 
 Different columns will be needed for the additional fields of the LIP files, and the Python code above changed accordingly.
 
