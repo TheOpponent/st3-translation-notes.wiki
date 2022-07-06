@@ -12,13 +12,13 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     - SBX files are found in the **ADVDATA/SCRIPT** directory.
     - SBN files are found in the many subdirectories under the **SLG** directory. In this directory are a number of **G\*\*** subdirectories, and each contains a subdirectory named **E** that has SBN files.
     - LIP files are found in the **ADVDATA** directory. There is one LIP file in each disc.
-2. Run **read_sbx.py** and **read_lip.py**. CSV files will be written into the **translate** directory and copies of them will be written into the **backups** directory. The backups directory is not read by any other script and is provided so that you will not need to run the **read** scripts again if you need to revert any changes to your translation. 
+2. Run **read_sbx.py** and **read_lip.py**. CSV files will be written into the **translate** directory and copies of them will be written into the **backups** directory. The backups directory is not read by any other script and is provided so that you will not need to run the **read** programs again if you need to revert any changes to your translation. 
 3. Each line in the SBX and SBN files contains three fields:
     - The offset in the original file for each line
     - The word **code** or **dialogue** indicating the type of line
     - The text for the line
 
-    Using a text editor or a spreadsheet program, edit only the **dialogue** lines with your translations. If you use a spreadsheet program, specify `|` as the delimiter, and ensure the same delimiter is used when saving the file. If this isn't possible, save the edited script as a TSV instead, and use a text editor to replace the tab characters with `|`. Do not change any of the offsets or any **code** lines, as they are required for **write_sbx.py** to repack the game files. 
+    Using a text editor or a spreadsheet program, edit only the **dialogue** lines with your translations by changing the Japanese text to the target language. If you use a spreadsheet program, specify `|` as the delimiter, and ensure the same delimiter is used when saving the file. If this isn't possible, save the edited script as a TSV instead, and use a text editor to replace the tab characters with `|`. Do not change any of the offsets or any **code** lines, as they are required for **write_sbx.py** to repack the game files. 
 
     The text limits for translated lines are as follows:
     - Normal dialogue: 3 lines of 37 characters each
