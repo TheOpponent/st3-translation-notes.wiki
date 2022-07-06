@@ -66,18 +66,21 @@ from oauth2client.service_account import ServiceAccountCredentials
 gc = gspread.service_account(filename='CREDENTIALS-FILE.json') # Generate a JSON credentials file
 
 gsheet = gc.open_by_url("https://docs.google.com/spreadsheets/d/SPREADSHEET-ID") # Paste a Google Sheets URL
-sheet = gsheet.get_worksheet(8) # This is the number of the sheet at the bottom row of tabs, starting from 0
+sheet = gsheet.get_worksheet(8) # This is the number of the sheet at the bottom row of tabs, starting from 0.
 mydata = sheet.get_all_values()
 output = ''
 
 for i in mydata[1:]:
+    # Retrieve the last column in range E-J that contains text.
     text = [j for j in i[4:10] if j != ""]
 
     if text == []:
         text = ""
     else:
+        # Replace hard line breaks with line break sequence.
         text = text[-1].replace("\n","//")
 
+    # Join offset, type, and text using |.
     output += '|'.join([i[0],i[1],text]) + "\n"
 
 with open("output.csv","w",encoding="utf8") as file:
