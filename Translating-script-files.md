@@ -1,4 +1,4 @@
-The scripts **read_sbx.py** and **read_lip.py** will parse the script files and create CSV files that can be edited and used to create translated script files using **write_sbx.py** and **write_lip.py**. These Python scripts will read SBX, SBN, and LIP files in the **source** directory and create the CSV files in the **translate** directory. Edit these files with your translations, then run the **write** Python scripts to create translated files in the **output** directory. The scripts will also copy the CSV files into a **backups** directory, for your convenience.
+The Python programs **read_sbx.py** and **read_lip.py** will parse the script files and create CSV files that can be edited and used to create translated script files using **write_sbx.py** and **write_lip.py**. These Python programs will read SBX, SBN, and LIP files in the **source** directory and create the CSV files in the **translate** directory. Edit these files with your translations, then run the **write** Python programs to create translated files in the **output** directory. The scripts will also copy the CSV files into a **backups** directory, for your convenience.
 
 The CSV files use the pipe character `|` as a delimiter, as it is not used in the scripts. When importing the CSV files into a spreadsheet program, you will need to define it as a custom delimiter. The pipe character was selected as the delimiter as commas cannot be used due to their common use in translated text, and tab characters cause conflicts with the lip movement command bytes in the LIP files.
 
@@ -37,7 +37,7 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     Edit only the text for voiced lines. The character limit for normal dialogue above applies to voiced lines as well. All other data must not be changed, as they are required for **write_lip.py** to repack the LIP files.
 
     There is currently no known method to further classify lines as unvoiced/voiced dialogue or LIPS text, or to indicate the speaking character, so you will need to observe how each string is presented in-game as you edit.
-4. After editing CSV files, run **write_sbx.py** and **write_lip.py**. The files will be written into the **output** directory. Line break overflows are detected by these scripts and written into console output. If this occurs, correct the lines as instructed and run the Python script again until no warnings remain.
+4. After editing CSV files, run **write_sbx.py** and **write_lip.py**. The files will be written into the **output** directory. Line break overflows are detected by these scripts and written into console output. If this occurs, correct the lines as instructed and run the Python program again until no warnings remain.
 5. Replace the files in your working copy of the disc image with the output files and rebuild the image.
 
 # Using Google Sheets for Translation
@@ -86,7 +86,7 @@ with open("output.csv","w",encoding="utf8") as file:
 
 The output of this script can be renamed and used directly with **write_sbx.py**.
 
-Different columns will be needed for the additional fields of the LIP files, and the Python script changed accordingly.
+Different columns will be needed for the additional fields of the LIP files, and the Python code above changed accordingly.
 
 ## Calculating line length
 This formula will calculate the length of one of the five English columns in the above column layout:
