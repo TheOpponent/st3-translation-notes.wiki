@@ -57,7 +57,7 @@ As an example, the columns for a sheet containing the data from a CSV file deriv
 
 Columns in italics are extra columns that are used only as notes for translators and editors. These can be ignored in API calls.
 
-Using gspread, this example Python snippet can be used to access a sheet and retrieve only columns that contain Japanese text and English translations. In this example, column 4 is the Japanese text and columns 5-10 contain English text—the first column contains an initial translation, and five additional columns are reserved for revisions. Only the rightmost column is written to file.
+Using gspread, this example Python snippet can be used to access a sheet and retrieve only columns that contain Japanese text and English translations. In this example, column 4 is the Japanese text and columns 5-9 contain English text—the first column contains an initial translation, and five additional columns are reserved for revisions. Only the rightmost column is written to file.
 
 ```python
 import gspread
