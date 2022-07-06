@@ -12,7 +12,7 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     - SBX files are found in the **ADVDATA/SCRIPT** directory.
     - SBN files are found in the many subdirectories under the **SLG** directory. In this directory are a number of **G\*\*** subdirectories, and each contains a subdirectory named **E** that has SBN files.
     - LIP files are found in the **ADVDATA** directory. There is one LIP file in each disc.
-2. Run **read_sbx.py** and **read_lip.py**. CSV files will be written into the **translate** directory and copies of them will be written into the **backups** directory. The backups directory is not read by any other script and is provided so that you will not need to run the **read** programs again if you need to revert any changes to your translation. 
+2. Run **read_sbx.py** and **read_lip.py**. CSV files will be written into the **translate** directory and copies of them will be written into the **backups** directory. The backups directory is not read by any other Python program and is provided so that you will not need to run the **read** programs again if you need to revert any changes to your translation. 
 3. Each line in the SBX and SBN files contains three fields:
     - The offset in the original file for each line
     - The word **code** or **dialogue** indicating the type of line
@@ -98,4 +98,4 @@ This formula will calculate the length of one of the five English columns in the
 =IFNA(LEN(LOOKUP(1,ARRAYFORMULA(1/(F2:J2<>"")),F2:J2)))
 ```
 
-Insert this formula into row 2 and autofill it into the rest of the column. Optionally, apply conditional formatting in this column to highlight results greater than 111 (37 * 3). Keep in mind that this formula does not account for line breaks that are done by the Python scripts, so it is only a preliminary indicator of potential line breaks.
+Insert this formula into row 2 and autofill it into the rest of the column. Optionally, apply conditional formatting in this column to highlight results greater than 111 (37 * 3). Keep in mind that this formula does not account for line breaks that are done by the Python programs, so it is only a preliminary indicator of potential line breaks.
