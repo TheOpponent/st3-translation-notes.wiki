@@ -18,7 +18,7 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     - The word **code** or **dialogue** indicating the type of line
     - The text for the line
 
-    Using a text editor or a spreadsheet program, edit only the **dialogue** lines with your translations. If you use a spreadsheet program, specify `|` as the delimiter. Do not change any of the offsets or any **code** lines, as they are required for **write_sbx.py** to repack the game files. 
+    Using a text editor or a spreadsheet program, edit only the **dialogue** lines with your translations. If you use a spreadsheet program, specify `|` as the delimiter, and ensure the same delimiter is used when saving the file. Do not change any of the offsets or any **code** lines, as they are required for **write_sbx.py** to repack the game files. 
 
     The text limits for translated lines are as follows:
     - Normal dialogue: 3 lines of 37 characters each
