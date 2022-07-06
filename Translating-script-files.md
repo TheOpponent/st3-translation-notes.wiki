@@ -40,3 +40,9 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
 4. After editing CSV files, run **write_sbx.py** and **write_lip.py**. The files will be written into the **output** directory. Line break overflows are detected by these scripts and written into console output. If this occurs, correct the lines as instructed and run the Python script again until no warnings remain.
 5. Replace the files in your working copy of the disc image with the output files and rebuild the image.
 
+# Using Google Sheets for Translation
+To collaborate with other translators, consider using Google Sheets to share the CSV files. The CSV files can be imported and extra columns and formatting used for annotations.
+
+The sheets can be exported individually and downloaded as TSV files, with further edits done in a text editor to replace the tab characters with `|` delimiters. If you have access to the Google Sheets API (for example, using [gspread](https://docs.gspread.org/en/latest/)), more advanced localization practices are possible, such as:
+- Multiple columns for translated text, selecting only the right-most column that contains translated text in API calls
+- Notes columns for communication between translators and editors that are ignored in the download
