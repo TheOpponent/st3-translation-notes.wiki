@@ -41,9 +41,42 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
 5. Replace the files in your working copy of the disc image with the output files and rebuild the image.
 
 # Using Google Sheets for Translation
-To collaborate with other translators, consider using Google Sheets to share the CSV files. The CSV files can be imported and extra columns and formatting used for annotations.
-
-The sheets can be exported individually and downloaded as TSV files, with further edits done in a text editor to replace the tab characters with `|` delimiters. If you have access to the Google Sheets API (for example, using [gspread](https://docs.gspread.org/en/latest/)), more advanced localization practices are possible, such as:
-- Multiple columns for translated text, selecting only the right-most column that contains translated text (and keeping the Japanese text where no translations are written) in API calls
-- Using filters to show only rows where the second column is equal to `dialogue`
+To collaborate with other translators, consider using Google Sheets to share the CSV files. The CSV files can be imported and extra columns and formatting used for annotations. If you have access to the Google Sheets API (for example, using [gspread](https://docs.gspread.org/en/latest/)), more advanced localization practices are possible, such as:
+- Multiple columns for translated text, selecting only the rightmost column that contains translated text (and keeping the Japanese text where no translations are written) in API calls
+- Calculating the length of a translated line automatically to check for overflows using `LEN()` and `LOOKUP()`
+- Using filters to show only rows where the Type column is equal to `dialogue`
 - Notes columns for communication between translators and editors that are ignored in the download
+
+
+As an example, the columns for a sheet containing the data from a CSV file derived from an SBX script can be arranged as follows:
+
+> Offset | Type | _Scene_ | _Character_ | Japanese | English | Edit 1 | Edit 2 (TL) | Edit 3 (Editor) | Final | _Text Length_ | _Notes_ | _Team notes_
+
+Columns in italics are extra columns that are used only as notes for translators and editors. These can be ignored in API calls.
+
+Using gspread, this example Python snippet can be used to access a sheet and retrieve only columns that contain Japanese text and English translations. In this example, column 4 is the Japanese text and columns 5-10 contain English text—the first column contains an initial translation, and five additional columns are reserved for revisions. Only the rightmost column is written to file.
+
+```python
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+
+gc = gspread.service_account(filename='CREDENTIALS-FILE.json') # Generate a JSON credentials file
+
+gsheet = gc.open_by_url("https://docs.google.com/spreadsheets/d/SPREADSHEET-ID") # Paste a Google Sheets URL
+sheet = gsheet.get_worksheet(8) # This is the number of the sheet at the bottom row of tabs, starting from 0
+mydata = sheet.get_all_values()
+output = ''
+
+for i in mydata[1:]:
+    text = [j for j in i[4:10] if j != ""]
+
+    if text == []:
+        text = ""
+    else:
+        text = text[-1].replace("\n","//")
+
+    output += '|'.join([i[0],i[1],text]) + "\n"
+
+with open("output.csv","w",encoding="utf8") as file:
+    file.write(output)
+```
