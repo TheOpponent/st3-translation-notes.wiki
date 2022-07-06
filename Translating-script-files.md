@@ -84,6 +84,8 @@ with open("output.csv","w",encoding="utf8") as file:
     file.write(output)
 ```
 
+The output of this script can be renamed and used directly with **write_sbx.py**.
+
 Different columns will be needed for the additional fields of the LIP files, and the Python script changed accordingly.
 
 ## Calculating line length
