@@ -80,3 +80,5 @@ for i in mydata[1:]:
 with open("output.csv","w",encoding="utf8") as file:
     file.write(output)
 ```
+
+Different columns will be needed for the additional fields of the LIP files, and the Python script changed accordingly.
