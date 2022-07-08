@@ -24,6 +24,7 @@ The **data** directory should look like this:
 
 ![0005172](https://user-images.githubusercontent.com/8432212/177050332-32ed664b-5097-455b-81b9-bd5bbe60a610.png)
 
+## Rebuilding the image 
 Creating a patch with the edited data files involves using a tool like **[GDIBuilder](http://projects.sappharad.com/tools/gdibuilder.html)** or the **[Universal Dreamcast Patcher](https://segaxtreme.net/resources/universal-dreamcast-patcher.90/)** to build a new image, while keeping the original **track01.bin** and **track02.raw** files.
 
 For rapid testing, this Windows batch file can be used with the command-line GDIBuilder tool:
