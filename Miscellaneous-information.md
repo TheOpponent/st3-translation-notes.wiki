@@ -74,7 +74,7 @@ Offset | Notes
 `0x2E` | Horizontal width of character in text box. 2-byte signed integer. Default value is `0x1C`, 28 pixels.
 `0x30` | Line height in text box.
 
-Each character in memory is defined by the following:
+The address pointed to at `0x18` in the `ATXT` region contains properties for each character in the string.
 Offset | Description
 -------|------------
 `0x0` | Contents of character in text box.
