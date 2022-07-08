@@ -59,8 +59,8 @@ Code | Color
 # Text Box Properties
 Memory regions with the header `ATXT` contain information on the current line on screen. These include properties of the text box, updated on each character draw and when a new line of text is started. Freezing the values for character properties will affect subsequent character draws.
 
-Offset | Notes
--------|------
+Offset | Description
+-------|------------
 `0x0` | Header `ATXT`. This string is copied from `8c0f24e8`.
 `0x10` | Pointer.
 `0x18` | Pointer to text characters region.
