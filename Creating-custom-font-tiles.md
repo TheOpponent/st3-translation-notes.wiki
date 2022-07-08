@@ -1,13 +1,14 @@
 SKFONT.CG is a raw bitmap containing all characters used by the game, and many more which are not used. These tiles can be replaced by creating new graphics and converting it into the unique 4bpp format used by the game.
 
+See the [documentation on SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG#notable-locations) for tile locations that should be replaced for translations, and the [current translation changes](https://github.com/TheOpponent/st3-translation-notes/wiki/Current-translation-changes) for tiles that have been changed for the English translation.
+
 ## Requirements
 - [CrystalTile2](https://www.romhacking.net/utilities/818/)
 - create_png_tiles.py in this repository
   - Dependencies: [NumPy](https://pypi.org/project/numpy/), [Pillow](https://python-pillow.org)
 - Graphic editor
-- Hex editor
 - Ghidra
-
+- *Optional*: Hex editor
 ---
 
 ### Creating new tiles
@@ -27,8 +28,7 @@ SKFONT.CG is a raw bitmap containing all characters used by the game, and many m
     - Width: **26**
     - Height: **13**
     - Tile form: **GBA 8bpp**
-
-    GBA 8bpp is the mode that renders the tiles most clearly, though it is incorrect.
+        - GBA 8bpp is the mode that renders the tiles most clearly, though it is incorrect.
 3. Identify the tile to change, then press **Ctrl-G** to update the Offset field to that of the selected tile. Press **Enter** to change the tile viewer window to focus on the selected tile, and note the address in the Offset field.
 4. Open SKFONT.CG in **Ghidra**. Press **Ctrl-Home** to go to the top of the file, then press **G* to open the Go To prompt. Enter `+` followed by the offset, e.g. `+C216`. Alternatively, add the offset to the base address `8ccd7ec0` and navigate to that address.
 5. Open the Bytes window (find it in the **Window** menu if it's not already open). Click the pencil button at the top to enable editing, then with the correct byte highlighted, paste the bytes from create_png_tiles.py. Accept the confirmation from Ghidra.
@@ -36,4 +36,4 @@ SKFONT.CG is a raw bitmap containing all characters used by the game, and many m
 7. Ghidra will always save files with a .BIN extension, i.e. SKFONT.CG.BIN. This will need to be removed manually. Open the directory where the program was exported, then delete the original SKFONT.CG and rename SKFONT.CG.BIN.
 8. After SKFONT.CG is replaced, CrystalTile2 will prompt to reload the file. Do so and confirm that the replacement was done correctly, then rebuild the disc image.
 
-For faster testing, you can use a hex editor instead of Ghidra to perform the tile replacement. However, because Ghidra is used for writing new code as well as tiles, the new bytes will need to be copied to the Ghidra project as well.
+For faster testing, you can use a hex editor instead of Ghidra to perform the byte replacement. However, because Ghidra is used for writing new code as well as tiles, the new bytes will need to be copied to the Ghidra project as well.
