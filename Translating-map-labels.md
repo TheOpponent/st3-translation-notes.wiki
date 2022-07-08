@@ -53,6 +53,13 @@ At `0x21581` in 1ST_READ.BIN is a string that is prepended to strings in the scr
 
 When the map label is rendered, the number of characters in the string in the script file is used to calculate the length of the label graphic. It is recommended to edit kanji tiles in SKFONT.CG into the translated text and change the string in the script file to the former kanji. In order to facilitate this change, the above string should be changed to "@fs22,22@fm22,0", setting the `@fm` value equal to the `@fs` value.
 
-As noted on the page on [SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG#notable-locations), an easy way to do this is to start with the first character in the Shift-JIS table and edit enough consecutive tiles to fit the translated label, then using the kanji that used to correspond to those tiles, such as the first four Shift-JIS characters: "亜唖娃阿". This can be repeated as many times as needed with successive characters to translate all such labels. Because the font offset is changed to remove the gap between tiles, some experimentation with text placement within the tiles will be needed to center the label. In most cases, the text should be written slightly right of center. See the below example:
+1. Follow the instructions on [creating custom font tiles](https://github.com/TheOpponent/st3-translation-notes/wiki/Creating-custom-font-tiles), then replace tiles beginning at the first Shift-JIS characters at `0x28998`: "亜唖娃阿哀愛挨姶逢葵".
+2. In the script file, replace the name of the label with each kanji that was replaced with the custom tiles.
+3. Rebuild the image, then reach the map with the label that was replaced.
+4. Most likely, the tiles will need to be edited to center the text in the label. Using Cheat Engine, navigate to the memory address where the tiles were replaced.
+5. Update your tile image with the text position changed to center the label, then repeat step 1. Paste it over the original tile data. Repeat until the text is centered.
+6. If necessary, update the tile data in SKFONT.CG using Ghidra and export again.
+
+This can be repeated as many times as needed with successive characters to translate all such labels. Because the font offset is changed to remove the gap between tiles, some experimentation with text placement within the tiles will be needed to center the label. In most cases, the text should be written slightly right of center. See the below example:
 
 ![Example translated map label](https://user-images.githubusercontent.com/8432212/172066358-71dc951f-de45-415e-8f09-a2dd0a14054f.png)
