@@ -2,7 +2,7 @@ This game uses SFD video, which is a custom MPEG-1 video codec created by Sofdec
 
 Video files in Sakura Taisen 3 are located in the **SFDDATA** directory of each disc. They can be played directly in video players with MPEG-1 support, such as MPC-HC. VLC may fail to render audio. Their resolution is 320 x 480, half the horizontal width of 4:3, so they will appear squashed horizontally in video players. 
 
-Adding subtitles to video files using [Aegisub](https://github.com/Aegisub/Aegisub) and burning them into the video is a well-documented procedure and will not be duplicated here. For maximum video quality, it is recommended to use the video files from PC version of Sakura Taisen 3 as a source, as those videos are in plain MPEG-1 format at 640 x 480 resolution. However, the audio sample rate will need to be converted to 22050Hz before encoding to SFD, as the SEGA Dreamcast Movie Creator is unable to perform the conversion correctly.
+Adding subtitles to video files using [Aegisub](https://github.com/Aegisub/Aegisub) and burning them into the video is a well-documented procedure and will not be duplicated here. For maximum video quality, it is recommended to use the video files from the PC version of Sakura Taisen 3 as a source, as those videos are in plain MPEG-1 format at 640 x 480 resolution. However, the audio sample rate will need to be converted to 22050Hz before encoding to SFD, as the SEGA Dreamcast Movie Creator is unable to perform the conversion correctly.
 
 ## Requirements
 - SEGA Dreamcast Movie Creator
