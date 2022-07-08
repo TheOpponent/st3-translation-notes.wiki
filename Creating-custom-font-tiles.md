@@ -23,7 +23,7 @@ See the [documentation on SKFONT.CG](https://github.com/TheOpponent/st3-translat
 
 ### Replacing tiles
 
-1. Open **SKFONT.CG** in **CrystalTile2**. The file type filter will need to be changed to **All files (*.*)** to find SKFONT.CG.
+1. Open **SKFONT.CG** in **CrystalTile2**. The file type filter will need to be changed to **All files (\*.\*)** to find SKFONT.CG.
 2. Open the tile viewer tab (F5) and set the following properties:
     - Width: **26**
     - Height: **13**
