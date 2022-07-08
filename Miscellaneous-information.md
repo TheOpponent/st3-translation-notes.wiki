@@ -14,7 +14,14 @@ Starting a new game from disc 1 loads S0101.SBX and begins gameplay at the subro
 Changing the subroutine name at `0x1ed4b` will cause the game to start from that point, followed by the next. Invalid names are ignored.
 
 # Trust Values
-Scores are 2-byte signed integers and begin at 0.
+Scores are 2-byte signed integers and begin at 0. Two values are used to determine score and mood. If the mood value is lower than the score, the character will have poor mood.
+
+Address | Value
+--------|----------
+`8c5ba700` | Erica score. 
+`8c5ba702` | Erica mood. 
+`8c5ba720` | Glycine score.
+`8c5ba722` | Glycine mood.
 
 # Control Codes
 In all places where text can be written, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string.
@@ -48,3 +55,34 @@ Code | Color
 13 | Dark Cyan
 14 | Dark Yellow
 15 | Gray
+
+# Text Box Properties
+Memory regions with the header `ATXT` contain information on the current line on screen. These include properties of the text box, updated on each character draw and when a new line of text is started. Freezing the values for character properties will affect subsequent character draws.
+
+Offset | Notes
+-------|------
+`0x0` | Header `ATXT`. This string is copied from `8c0f24e8`.
+`0x10` | Pointer.
+`0x18` | Pointer to text characters region.
+`0x1C` | Pointer.
+`0x20` | Maximum characters per line.
+`0x22` | Maximum number of lines.
+`0x26` | Horizontal position of current text character being drawn, 0-15.
+`0x28` | Vertical position of current text character being drawn, 0-2.
+`0x2C` | Horizontal size of character in text box. Default value is `0x1A`, 26 pixels.
+`0x2D` | Vertical size of character in text box. Default value is `0x1A`, 26 pixels.
+`0x2E` | Horizontal width of character in text box. 2-byte signed integer. Default value is `0x1C`, 28 pixels.
+`0x30` | Line height in text box.
+
+Each character in memory is defined by the following:
+Offset | Description
+-------|------------
+`0x0` | Contents of character in text box.
+`0x2` | Horizontal size of character in text box. Default value is `0x1A`, 26 pixels.
+`0x3` | Vertical size of character in text box. Default value is `0x1A`, 26 pixels.
+`0x4` | Horizontal offset of character in text box. 2-byte signed integer. Default value is 0.
+`0x6` | Vertical offset of character in text box. 2-byte signed integer. Default value is 0.
+`0x8` | Horizontal width of character in text box. 2-byte signed integer. Default value is `0x1C`, 28 pixels.
+`0xA` | Vertical offset for successive characters after character in text box. 2-byte signed integer. Default value is 0.
+`0xC` | Color of character in text box. Default is 0, black.
+`0xD` | Unknown.
