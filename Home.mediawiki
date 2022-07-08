@@ -3,6 +3,7 @@
 
 The current state of Dreamcast hacking and reverse engineering is less advanced than other consoles, due in part to a lack of a viable emulator with wide game compatibility and debugging tools. Most emulators available as of July 2022 have only one or the other, and the few that have both either do not support Sakura Taisen 3 or have incomplete debugging tools. For the purpose of researching, hacking, and translating this game, a suite of external tools are used in place of integrated emulator debuggers. This wiki aims to document the formats and processes used by the Taisho Romanization to modify the assets of Sakura Taisen 3 for translation purposes, and to assist those interested in translating to non-English languages in using their work as a base.
 
+
 Note that familiarity with basic asset replacement and concepts such as hexadecimal and endianness are assumed. The procedures documented in this wiki are not intended as tutorials for game modding, but are hacking instructions specific to Sakura Taisen 3.
 
 =Acknowledgments=
