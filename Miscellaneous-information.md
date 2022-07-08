@@ -31,7 +31,7 @@ Code | Remarks
 `@c` | Changes text color. See the below table for color codes.
 `@fi` | Two numbers separated by a comma will set the indentation. Setting the first number to a negative number will shift the text to the left.
 `@fs` | Two numbers separated by a comma will change the horizontal and vertical text size. The default value is `@fs26,26`.
-`@fm` | Two numbers separated by a comma will determine how many pixels away the next character will be drawn. The default value is `@fs28,0`. System messages use a single space with these two codes in tandem to create a half-width space to manually align text: `@fs13,26@fm14,0　@fs26,26@fm28,0`
+`@fm` | Two numbers separated by a comma will determine how many pixels away the next character will be drawn. The default value is `@fm28,0`. System messages use a single space with these two codes in tandem to create a half-width space to manually align text: `@fs13,26@fm14,0　@fs26,26@fm28,0`
 `@s` | Skip the specified number of characters.
 `@t` | Two numbers separated by a comma will override the cursor position. System messages use codes such as `@t3,0` to place menu items in confirmation dialogs.
 `@x` | Clears the text box.
