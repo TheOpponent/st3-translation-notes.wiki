@@ -11,7 +11,7 @@
 - [List of changes](https://github.com/TheOpponent/st3-translation-notes/wiki/Current-translation-changes)
 
 **Translation Instructions**
-- [Extracting assets](https://github.com/TheOpponent/st3-translation-notes/wiki/Extracting-assets)
+- [Extracting assets and rebuilding disc images](https://github.com/TheOpponent/st3-translation-notes/wiki/Extracting-assets)
 - [Ghidra setup](https://github.com/TheOpponent/st3-translation-notes/wiki/Ghidra-setup)
 - [Emulation and memory searching](https://github.com/TheOpponent/st3-translation-notes/wiki/Emulation-and-memory-searching)
 - [Script files](https://github.com/TheOpponent/st3-translation-notes/wiki/Translating-script-files)
