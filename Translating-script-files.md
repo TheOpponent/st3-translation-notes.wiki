@@ -14,6 +14,7 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
     - SBN files are found in the many subdirectories under the **SLG** directory. In this directory are a number of **G\*\*** subdirectories, and each contains a subdirectory named **E** that has SBN files.
     - LIP files are found in the **ADVDATA** directory. There is one LIP file in each disc.
 2. Run **read_sbx.py** and **read_lip.py**. CSV files will be written into the **translate** directory and copies of them will be written into the **backups** directory. The backups directory is not read by any other Python program and is provided so that you will not need to run the **read** programs again if you need to revert any changes to your translation. 
+    - read_sbx.py will create SBXU files in the source directory. These are the uncompressed SBX files that will be used by write_sbx.py and should not be deleted or modified.
 3. Each line in the SBX and SBN files contains three fields:
     - The offset in the original file for each line
     - The word **code** or **dialogue** indicating the type of line
