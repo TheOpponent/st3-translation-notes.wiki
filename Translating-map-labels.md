@@ -27,17 +27,24 @@ The default strings change the text size to 22 and the character offset to 24. S
 
 To edit this label, write a new string into a free location, change the pointer to that location, and change the label graphic width accordingly.
 
+## Requirements
+- Demul
+- Cheat Engine
+- Ghidra
+- Graphic editor of your choice 
+- utils/utils.py in this repository
 ***
 
 1. Use Demul to play the game until a map screen is reached. Save a state at this point.
 2. Point the in-game map cursor to a hotspot to reveal the label.
 3. Open the Demul process in Cheat Engine and open the Memory Viewer.
 4. In the Memory Viewer, navigate to the applicable memory region in the table above, minus `60000000`, e.g. `2c2028e4` for the pointer in the table for the label "@fs22,22@fm24,0}ポーチ" in Les Chattes Noires. 
-5. In Cheat Engine, change the pointer to the address of the new string in little-endian order, e.g. `00 0c da 8c`. Changes will occur immediately.
-    - If you have not yet updated the string, navigate to the destination of the new string, e.g. `2cda0c00` (`0xc8d40` in SKFONT.CG), and paste the encoded string bytes into the memory viewer.
-6. The four bytes before the pointer are the label width. Select the first byte and use the `+` and `-` keys on the keyboard to adjust the label width until the text is centered. The graphic will change size to accommodate the width as it is updated.
+5. Run **utils.py**. You will be prompted to enter a string. Input the new text for the label and the encoded bytes will be printed. Copy these bytes to the clipboard.
+5. Select a new memory location in SKFONT.CG for the new string that contains kanji, e.g. `2cda0c00` (`0xc8d40` in SKFONT.CG), and paste the encoded string bytes into the memory viewer.
+6. In Cheat Engine, change the pointer to the address of the new string in little-endian order, e.g. `00 0c da 8c`. Changes will occur immediately.
+7. The four bytes before the pointer are the label width. Select the first byte and use the `+` and `-` keys on the keyboard to adjust the label width until the text is centered. The graphic will change size to accommodate the width as it is updated.
 
-Repeat these steps for each label in the current map. Note that some labels may have duplicate table entries, and some labels are not used and are instead defined in script files. The procedure below describes how to change these labels.
+Repeat these steps for each label in the current map. Note that some labels may have duplicate table entries. If a label does not change with any of the above steps, it is a label defined in script files. The procedure below describes how to change these labels.
 
 When all labels have been edited and centered in Cheat Engine, make the same changes to these bytes in Ghidra. Use the Byte Viewer window and click the button at the top to enable editing.
 
@@ -49,4 +56,3 @@ When the map label is rendered, the number of characters in the string in the sc
 As noted on the page on [SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG#notable-locations), an easy way to do this is to start with the first character in the Shift-JIS table and edit enough consecutive tiles to fit the translated label, then using the kanji that used to correspond to those tiles, such as the first four Shift-JIS characters: "亜唖娃阿". This can be repeated as many times as needed with successive characters to translate all such labels. Because the font offset is changed to remove the gap between tiles, some experimentation with text placement within the tiles will be needed to center the label. In most cases, the text should be written slightly right of center. See the below example:
 
 ![Example translated map label](https://user-images.githubusercontent.com/8432212/172066358-71dc951f-de45-415e-8f09-a2dd0a14054f.png)
-
