@@ -4,7 +4,7 @@ See the [documentation on SKFONT.CG](https://github.com/TheOpponent/st3-translat
 
 ## Requirements
 - [CrystalTile2](https://www.romhacking.net/utilities/818/)
-- create_png_tiles.py in this repository
+- convert_png_tiles.py in this repository
   - Dependencies: [NumPy](https://pypi.org/project/numpy/), [Pillow](https://python-pillow.org)
 - Graphic editor
 - Ghidra
@@ -32,7 +32,7 @@ See the [documentation on SKFONT.CG](https://github.com/TheOpponent/st3-translat
         - GBA 8bpp is the mode that renders the tiles most clearly, though it is incorrect.
 3. Identify the tile to change, then press **Ctrl-G** to update the Offset field to that of the selected tile. Press **Enter** to change the tile viewer window to focus on the selected tile, and note the address in the Offset field.
 4. Open SKFONT.CG in **Ghidra**. Press **Ctrl-Home** to go to the top of the file, then press **G** to open the Go To prompt. Enter `+` followed by the offset, e.g. `+C216`. Alternatively, add the offset to the base address `8ccd7ec0` and navigate to that address.
-5. Open the Bytes window (find it in the **Window** menu if it's not already open). Click the pencil button at the top to enable editing, then with the correct byte highlighted, paste the bytes from create_png_tiles.py. Accept the confirmation from Ghidra.
+5. Open the Bytes window (find it in the **Window** menu if it's not already open). Click the pencil button at the top to enable editing, then with the correct byte highlighted, paste the bytes from convert_png_tiles.py. Accept the confirmation from Ghidra.
 6. Export the edited file using **File > Export Program...** or pressing **O**. Change the format to **Binary** and save into the location of your working disc image files.
 7. Ghidra will always save files with a .BIN extension, i.e. SKFONT.CG.BIN. This will need to be removed manually. Open the directory where the program was exported, then delete the original SKFONT.CG and rename SKFONT.CG.BIN.
 8. After SKFONT.CG is replaced, CrystalTile2 will prompt to reload the file. Do so and confirm that the replacement was done correctly, then rebuild the disc image.
