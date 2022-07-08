@@ -17,7 +17,8 @@ See the [documentation on SKFONT.CG](https://github.com/TheOpponent/st3-translat
 ```
 000000 101010 202020 303030 404040 505050 606060 707070 808080 909090 A0A0A0 B0B0B0 C0C0C0 D0D0D0 E0E0E0 F0F0F0
 ```
-3. Create the new tiles. In the English translation, only the first 9 columns from the left are used, with the remaining 17 pixels left blank. The game uses a monospace font, so this should be taken into account when writing text.
+3. Create the new tiles.
+    - In the English translation, only the first 9 columns from the left are used, with the remaining 17 pixels left blank. The game uses a monospace font, so this should be taken into account when writing text.
 4. Save the image as a RGB-color PNG image. Though the final image is grayscale, saving the image as grayscale will result in palette changes that will prevent proper conversion to 4bpp.
 5. Run **convert_png_tiles.py** with the PNG image as the first argument. Copy the output binary to the clipboard.
 
@@ -30,7 +31,7 @@ See the [documentation on SKFONT.CG](https://github.com/TheOpponent/st3-translat
     - Tile form: **GBA 8bpp**
         - GBA 8bpp is the mode that renders the tiles most clearly, though it is incorrect.
 3. Identify the tile to change, then press **Ctrl-G** to update the Offset field to that of the selected tile. Press **Enter** to change the tile viewer window to focus on the selected tile, and note the address in the Offset field.
-4. Open SKFONT.CG in **Ghidra**. Press **Ctrl-Home** to go to the top of the file, then press **G* to open the Go To prompt. Enter `+` followed by the offset, e.g. `+C216`. Alternatively, add the offset to the base address `8ccd7ec0` and navigate to that address.
+4. Open SKFONT.CG in **Ghidra**. Press **Ctrl-Home** to go to the top of the file, then press **G** to open the Go To prompt. Enter `+` followed by the offset, e.g. `+C216`. Alternatively, add the offset to the base address `8ccd7ec0` and navigate to that address.
 5. Open the Bytes window (find it in the **Window** menu if it's not already open). Click the pencil button at the top to enable editing, then with the correct byte highlighted, paste the bytes from create_png_tiles.py. Accept the confirmation from Ghidra.
 6. Export the edited file using **File > Export Program...** or pressing **O**. Change the format to **Binary** and save into the location of your working disc image files.
 7. Ghidra will always save files with a .BIN extension, i.e. SKFONT.CG.BIN. This will need to be removed manually. Open the directory where the program was exported, then delete the original SKFONT.CG and rename SKFONT.CG.BIN.
