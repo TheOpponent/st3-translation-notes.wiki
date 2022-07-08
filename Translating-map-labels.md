@@ -41,7 +41,7 @@ To edit this label, write a new string into a free location, change the pointer 
 4. In the Memory Viewer, navigate to the applicable memory region in the table above, minus `60000000`, e.g. `2c2028e4` for the pointer in the table for the label "@fs22,22@fm24,0}ポーチ" in Les Chattes Noires. 
 5. Run **utils.py**. You will be prompted to enter a string. Input the new text for the label and the encoded bytes will be printed. Copy these bytes to the clipboard.
 5. Select a new memory location in SKFONT.CG for the new string and paste the encoded string bytes into the memory viewer. Ensure each string is prepended with "@fs22,22@fm9,0" without a space afterward.
-    - The English translation writes new strings into the arbitrary location `8cda0c00` (`0xc8d40` in SKFONT.CG). These strings are placed `0x50` bytes apart.
+    - The English translation writes new strings into the arbitrary location `8cda0c00` (`0xc8d40` in SKFONT.CG). These strings are placed `0x50` bytes apart. The order of these strings follows the original order in 1ST_READ.BIN.
 6. In Cheat Engine, change the pointer to the address of the new string in little-endian order, e.g. `00 0c da 8c`. Changes will occur immediately.
 7. The four bytes before the pointer are the label width. Select the first byte and use the `+` and `-` keys on the keyboard to adjust the label width until the text is centered. The graphic will change size to accommodate the width as it is updated.
 
