@@ -14,3 +14,5 @@ There are 41 strings in OpOption.bin. The first string is located at `0x25CD`. T
 - The closing codes `!d!o`
 
 Strings are terminated with byte `00`. There is one empty string at `0x2692` consisting only of `00`.
+
+There is a limit of 18 characters in each string. A line break is forced after 18 characters, but no other side effects occur.
