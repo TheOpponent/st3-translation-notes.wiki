@@ -14,14 +14,22 @@ Starting a new game from disc 1 loads S0101.SBX and begins gameplay at the subro
 Changing the subroutine name at `0x1ed4b` will cause the game to start from that point, followed by the next. Invalid names are ignored.
 
 # Trust Values
-Scores are 2-byte signed integers and begin at 0. Two values are used to determine score and mood. If the mood value is lower than the score, the character will have poor mood.
+Character status is stored in 32-byte regions starting at `8c5ba700`.
 
-Address | Value
+Address | Character
 --------|----------
-`8c5ba700` | Erica score. 
-`8c5ba702` | Erica mood. 
-`8c5ba720` | Glycine score.
-`8c5ba722` | Glycine mood.
+`8c5ba700` | Erica
+`8c5ba720` | Glycine
+`8c5ba740` | Coquelicot
+`8c5ba760` | Lobelia
+`8c5ba780` | Hanabi
+
+Offset | Value
+-------|------
+`00` | Score, 2-byte signed
+`02` | Mood, 2-byte signed. Mood is normal between `00` and `09`. Mood is high at `0A` and greater. Larger values grant larger stat bonuses for combat stages—the largest possible bonus is granted at `1A`. Mood is low at any value below 0, starting at `FFFF`, and results in no increases in stats.
+`08` | Character is included in status screen if `01`, not present if any other value
+`1E` | Unknown, normally `00`; can be set to `01`
 
 # Control Codes
 In all places where text can be written, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string.
