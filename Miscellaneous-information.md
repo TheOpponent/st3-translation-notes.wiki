@@ -24,7 +24,7 @@ Address | Character
 `8c5ba760` | Lobelia
 `8c5ba780` | Hanabi
 
-Offset | Value
+Offset | Description
 -------|------
 `0x00` | Score, 2-byte signed.
 `0x02` | Mood, 2-byte signed. Mood is normal between `00` and `09`. Mood is high at `0A` and greater. Larger values grant larger stat bonuses for combat stages—the largest possible bonus is granted at `1A`. Nominally, the largest possible stat increases from mood is Atk+8, Def+5, Mov+2, but story events can force different limits. Mood is low at any value below 0, starting at `FFFF`, and results in no increases in stats.
@@ -34,8 +34,8 @@ Offset | Value
 # Control Codes
 In all places where text can be written, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string.
 
-Code | Remarks
------|--------
+Code | Description
+-----|------------
 `@c` | Changes text color. See the below table for color codes.
 `@fi` | Two numbers separated by a comma will set the indentation. Setting the first number to a negative number will shift the text to the left.
 `@fs` | Two numbers separated by a comma will change the horizontal and vertical text size. The default value is `@fs26,26`.
