@@ -1,4 +1,4 @@
-Several files contain collections of sequences of PVR textures with the signature `BPV1`. The header contains information on the number of textures, their PVR formats, and dimensions. The pixel data for the textures are then stored one after another with no intervening headers. These chunks may be PRS-compressed.
+Several files contain collections of sequences of PVR textures with the signature `BPV1`. The header contains information on the number of textures, their PVR formats, and dimensions. The pixel data for the textures are then stored one after another with no intervening headers. These chunks may be PRS-compressed, in which case the compressed data is followed by `CPRS` and four `00` bytes.
 
 Information on this format is based on findings from [DerekPascarella](https://github.com/DerekPascarella) and the PVR format as documented at https://github.com/nickworonekin/puyotools/wiki/PVR-Texture. 
 
