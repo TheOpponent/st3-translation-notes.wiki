@@ -4,7 +4,7 @@ Each string is prepended with a sequence of control codes. A table of pointers p
 
 Location | Address | Remarks
 ---------|---------|--------
-`0x10cb0`|`8c649370`|Special attack listings. Original text is: `@x@c1@li0,3@fs26,26@fm14,0@lm0,35@fi6,0　@fm28,0　　必殺攻撃\n狼虎滅却　` followed by a table of pointers for the next string. See below for a table of these pointers.
+`0x10cb0`|`8c649370`|Special attack listings. Original text is: `@x@c1@li0,3@fs26,26@fm14,0@lm0,35@fi6,0　@fm28,0　　必殺攻撃\n狼虎滅却　` followed by a table of pointers for the next string. The line break represents byte `0A`. See below for a table of these pointers.
 `0x11207`|`8c6498c7`|"やる気なし…"
 `0x11242`|`8c649902`|"やる気十分！"
 `0x1127d`|`8c64993d`|"やる気　まぁまぁ" (two-part line with differing control codes)
