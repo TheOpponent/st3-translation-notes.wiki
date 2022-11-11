@@ -96,7 +96,8 @@ The strings at `0x11787` were changed to use the new "Atk", "Def", and "Mov" til
   * Character `9668` changed to `81AF` ("Def")
   * `@fs12,21@fm13,0` changed to `@fs24,24@fm12,0`
 * Others:
-  * Base control code string: `@x@li0,-3@c0@fs23,23@fm10,0@fi11,0@lm0,21`
+  * Base control code string: `@x@li-6,-3@c0@fs23,23@fm10,0@fi11,0@lm0,21@t4,0@fm5,0　@fm10,0`
+  * The first portion of this string includes a half-width space for alignment.
 ### Changed pointers
 The pointers for other strings in this file were relocated to the memory region for SKFONT.CG. 128 bytes are allocated for each string. If more space is needed, change the pointer accordingly.
 
