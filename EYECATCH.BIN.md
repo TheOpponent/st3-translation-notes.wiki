@@ -36,7 +36,7 @@ Location | Pointer | Reference | String
 `0x10cac`|`3b9d648c`|`0x1167b`|`@x@li0,10@c0@fs21,23@fm23,0@fi1,0@lm0,28エラーぴょん`
 `0x10cf8`|`709d648c`|`0x116b0`|`刀光剣影`
 `0x10cfc`|`799d648c`|`0x116b9`|`疾風迅雷`
-`0x10d00`|`829d648c`|`0x116c2`|`金∀無欠`
+`0x10d00`|`829d648c`|`0x116c2`|`金∀無欠`<br />The correct text is 金甌無欠. The ∀ character `81CD` is redefined in the font sheet, as the 甌 character is outside of the range of Shift-JIS defined in this game's font sheet.
 `0x10d04`|`8b9d648c`|`0x116cb`|`紫電一閃`
 `0x10d08`|`949d648c`|`0x116d4`|`古今無双`
 `0x10d0c`|`9d9d648c`|`0x116dd`|`金城鉄壁`
