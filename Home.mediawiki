@@ -10,5 +10,8 @@ This project was made possible with guidance from [https://github.com/DerekPasca
 
 The initial research into the primary script format by [https://chief--net-ru.translate.goog/forum/topic.php?forum=2&topic=77&_x_tr_sch=http&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp ZetpeR] on the Chief-Net forum was the catalyst for technical work on the English translation, and much of the code in this repository is an expansion of their initial scripts for extracting text.
 
+=Contributing=
+Please file an issue in this repository to suggest additions or report errors in the documentation.
+
 =License=
 Like the original code in this repository, this wiki is in the public domain ([https://creativecommons.org/publicdomain/zero/1.0/ CC0]).
