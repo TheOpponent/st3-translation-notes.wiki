@@ -9,7 +9,7 @@ Though there are 51 entries, 10 of them point to the same strings as other entri
 
 # Strings
 There are 41 strings in OpOption.bin. The first string is located at `0x25CD`. The strings consist of three parts:
-- A series of control codes setting text parameters, in the format `!i!h=nnn!v=nnn!x=nnn!y=nnn`. The `h` and `v` numbers are scaling factors, relative to 100%. The `x` and `y` coordinates are relative to the top-left corner of the screen.
+- A series of control codes setting text parameters, in the format `!i!h=nnn!v=nnn!x=nnn!y=nnn`. The `h` and `v` numbers are scaling factors, relative to 100%. The `x` and `y` coordinates are relative to the top-left corner of the screen. The `x` and `y` parameters also accept relative values using `+` or `-` instead of `=`, such as `x+10`.
 - The text in Shift-JIS
 - The closing codes `!d!o`
 
