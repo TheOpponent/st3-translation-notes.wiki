@@ -32,7 +32,7 @@ Offset | Description
 `0x1E` | Unknown, normally `00`; can be set to `01`.
 
 # Control Codes
-In all places where text can be written, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string.
+In all places where text can be written outside of menu screens, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string. Menu screens use different text writing routines and have their own set of control codes.
 
 Code | Description
 -----|------------
