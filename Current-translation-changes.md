@@ -129,3 +129,9 @@ Location | Original | New
 `0x10d08`|`949d648c`|`800bd98c`
 `0x10d0c`|`9d9d648c`|`000cd98c`
 `0x10d10`|`a69d648c`|`800cd98c`
+
+## System Strings
+### 1ST_READ.BIN
+Location | Original | New | Description
+---------|----------|-----|------------
+`0x1158a0`|`2010228c`|`000dd98c`|Kinematron hint, presented in text box.
