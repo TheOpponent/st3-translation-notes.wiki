@@ -236,7 +236,7 @@ When the portable Kinematron is showing a text message, the TV screen presents a
         8c125776 4b 70           add        #0x4b,r0
         8c125778 4a d2           mov.l      DAT_8c1258a4,r2                                  = 00000274h
         8c12577a fc 32           add        r15,r2
-        8c12577c 02 22           mov.l      r0=>s_kinematon_hint,@r2                         = 81h,"i",8Ch,"g",91h,D1h,83h,"L
+        8c12577c 02 22           mov.l      r0=>s_kinematron_hint,@r2                         = 81h,"i",8Ch,"g",91h,D1h,83h,"L
 
 ...
 
