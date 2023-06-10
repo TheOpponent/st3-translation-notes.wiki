@@ -132,6 +132,8 @@ Location | Original | New
 
 ## System Strings
 ### 1ST_READ.BIN
-Location | Original | New | Description
----------|----------|-----|------------
-`0x1158a0`|`2010228c`|`000dd98c`|Kinematron hint, presented in text box.
+Hardcoded strings in 1ST_READ.BIN were relocated into SKFONT.CG and their pointers updated. 
+
+1ST_READ.BIN Location | Original | New | SKFONT.CG Location | Description
+----------------------|----------|-----|--------------------|------------
+`0x1158a0`|`2010228c`|`000dd98c`|`0xb8e40`|Kinematron hint, presented in text box.
