@@ -9,6 +9,8 @@ Offset | Memory Location | Original Value | Remarks
 `0xe25c0`|`8c0f25c0`|`1c e1`|Writes `0x1C` to R1. This value sets the character offset. This is written by `8c0f25c2` and `8c0f25ce` to the `ATXT` region, allowing for square characters only.
 `0xfc656`|`8c10c656`|`04 e6`|Writes `0x4` to R6. This value sets the number of lines in the text box for dialogue.
 `0xfc658`|`8c10c658`|`10 e5`|Writes `0x10` to R5. This value sets the number of characters per line in the text box for dialogue. Changing this and the value above will change the amount of memory allocated for the text box, as well as the number of characters before a line break is forced.
+`0x115774`|`8c125774`|`4a d0 4b 70`|Writes a pointer to the string "s_sound_v.cbd" to r0 and adds `0x4B` to it. This offset leads to a string that is shown when the Kinematron is scrolling a message in the player's VMU.
+`0x1158a0`|`8c1258a0`|`20 10 22 8c`|Pointer to the string "s_sound_v.cbd".
 `0x132e94`|`8c142e94`|`04 e6`|Writes `0x4` to R6. This value sets the number of lines in the text box for non-dialogue text, such as item descriptions.
 `0x132e96`|`8c142e96`|`10 e5`|Writes `0x10` to R5. This value sets the number of characters per line in the text box for non-dialogue text. Changing this and the value above will change the amount of memory allocated for the non-dialogue text box, as well as the number of characters before a line break is forced.
 `0x204c60`-`0x2052bf`|`8c214c60`-`8c2152bf`|`00`|Blank area 1,632 bytes long.
@@ -225,5 +227,31 @@ Rather than change the calculations to get a larger result, these floating point
                              lips_text_limit                                 XREF[2]:     get_new_lips_char_limit:8cd7007c
                                                                                           get_new_lips_char_limit:8cd70082
         8cd70088 00 00 18 42     float      38.0
+```
+## Translating the Kinematron Hint
+When the portable Kinematron is showing a text message, the TV screen presents a message to the player informing them to look at their controller to read the message. This message is hardcoded at `8c22106b`. To read this string, the program first retrieves a pointer to an earlier string at `8c221020` and adds `0x4b` to it. The pointer is used only by the function that retrieves the Kinematron hint; the first string itself is never read by this function. 
 
+```asm
+        8c125774 4a d0           mov.l      PTR_DAT_8c1258a0,r0                              = 8c221020
+        8c125776 4b 70           add        #0x4b,r0
+        8c125778 4a d2           mov.l      DAT_8c1258a4,r2                                  = 00000274h
+        8c12577a fc 32           add        r15,r2
+        8c12577c 02 22           mov.l      r0=>s_kinematon_hint,@r2                         = 81h,"i",8Ch,"g",91h,D1h,83h,"L
+
+...
+
+                             PTR_DAT_8c1258a0                                XREF[1]:     8c125774(R)  
+        8c1258a0 20 10 22 8c     addr       DAT_8c221020
+
+```
+The message can be changed by changing the pointer to a later location and changing the `add` instruction to a `nop`. This will change the location of the hint to `8cd90d00` in SKFONT.CG:
+
+```asm
+        8c125774 4a d0           mov.l      PTR_DAT_8c1258a0,r0                              = 8cd90d00
+        8c125776 09 00           nop
+
+...
+
+                             PTR_DAT_8c1258a0                                XREF[1]:     8c125774(R)  
+        8c1258a0 00 0d d9 8c     addr       DAT_8cd90d00
 ```
