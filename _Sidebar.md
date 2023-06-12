@@ -6,6 +6,7 @@
 * [BPV1 container](https://github.com/TheOpponent/st3-translation-notes/wiki/BPV1-textures)
 * [EYECATCH.BIN](https://github.com/TheOpponent/st3-translation-notes/wiki/EYECATCH.BIN)
 * [OpOption.bin](https://github.com/TheOpponent/st3-translation-notes/wiki/OpOption.bin)
+* [SYSTEM.LC1](https://github.com/TheOpponent/st3-translation-notes/wiki/SYSTEM.LC1)
 * [Miscellaneous information](https://github.com/TheOpponent/st3-translation-notes/wiki/Miscellaneous-information)
 
 **English translation technical details**
