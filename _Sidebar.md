@@ -4,9 +4,9 @@
 * [SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG)
 * [ADCG texture](https://github.com/TheOpponent/st3-translation-notes/wiki/ADCG-textures)
 * [BPV1 container](https://github.com/TheOpponent/st3-translation-notes/wiki/BPV1-textures)
+* [LC1 file](https://github.com/TheOpponent/st3-translation-notes/wiki/LC1-file-format)
 * [EYECATCH.BIN](https://github.com/TheOpponent/st3-translation-notes/wiki/EYECATCH.BIN)
 * [OpOption.bin](https://github.com/TheOpponent/st3-translation-notes/wiki/OpOption.bin)
-* [SYSTEM.LC1](https://github.com/TheOpponent/st3-translation-notes/wiki/SYSTEM.LC1)
 * [Miscellaneous information](https://github.com/TheOpponent/st3-translation-notes/wiki/Miscellaneous-information)
 
 **English translation technical details**
