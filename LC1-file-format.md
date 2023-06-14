@@ -22,6 +22,6 @@ Offset | Length | Description
 `0x10`|4|`00`
 
 ## Image Data
-LCD data is RLE-compressed. Each byte contains two components: the left nybble contains the run length, the right nybble contains an intensity. The intensity can be `0`, `7`, '8', or `F`. Intensity `0` and `F` are black (pixel on) and white (pixel off) respectively. Intensity `7` and '8' are shown on the LCD screen as a pixel alternating on and off each cycle to achieve a transparency effect. For example, the bytes `FF40` is a run of 15 white pixels followed by a run of 4 black pixels. Images are written from top-left to bottom-right. Image data may be padded with `00` to reach 4-byte alignment. 
+LCD data is RLE-compressed. Each byte contains two components: the left nybble contains the run length, the right nybble contains an intensity. The intensity can be `0`, `7`, `8`, or `F`. Intensity `0` and `F` are black (pixel on) and white (pixel off) respectively. Intensity `7` and `8` are shown on the LCD screen as a pixel alternating on and off each cycle to achieve a transparency effect. For example, the bytes `FF40` is a run of 15 white pixels followed by a run of 4 black pixels. Images are written from top-left to bottom-right. Image data may be padded with `00` to reach 4-byte alignment. 
 
 For images that are a multiple of 48 in width, the full image is rendered first as a row of 48 x 32 images and then split vertically. These images are used as frames of animation and can be played in any order.
