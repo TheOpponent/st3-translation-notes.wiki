@@ -6,7 +6,7 @@ Offset | Length | Description
 `0x0`|4|The signature `4C 43 44 31`, or `LCD1` in ASCII
 `0x4`|4|The size of this file, starting after the first 8 bytes
 `0x8`|4|The number 16, purpose unknown
-`0xc`|4|The number of images in this file (5)
+`0xc`|4|The number of images in this file
 
 ## Offset Table
 Following the header is a table describing each animation.
