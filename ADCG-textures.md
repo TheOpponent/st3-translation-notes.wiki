@@ -1,4 +1,4 @@
-The files CG_ALL1.DAT and NC_ALL1.DAT contain a large number of `ADCG` chunks. These PRS-compressed chunks contain a single image comprised of a number of smaller PVR textures, placed on the screen according to coordinates in the header. 
+ADC files within SYSLIST.AFS are PRS-compressed images comprised of a number of smaller PVR textures, placed on the screen according to coordinates in the header. The files CG_ALL1.DAT and NC_ALL1.DAT contain a large number of `ADCG` chunks.
 
 Information on the PVR format is documented at https://github.com/nickworonekin/puyotools/wiki/PVR-Texture. 
 
