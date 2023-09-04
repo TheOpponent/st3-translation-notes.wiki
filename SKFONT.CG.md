@@ -2,11 +2,7 @@ Font data is contained in SKFONT.CG. This is a raw bitmap file with no header or
 
 Tiles are comprised of 338 bytes. Each character is a 26 x 26 tile, with each tile being a 4-bit grayscale image—`0` is transparent and `F` is opaque. The tile data is 26 bytes in 13 rows, with each byte representing two pixels defined by a nybble, stacked vertically. The upper pixel is contained in the right nybble and the lower pixel in the left nybble—e.g. the byte `0F` represents a fully opaque pixel above a transparent pixel. 
 
-The only tile viewer program capable of viewing tiles at such an arbitrary size (rather than a multiple of 8) is [CrystalTile2](https://www.romhacking.net/utilities/818/). While it cannot parse the 4bpp format of these tiles, the GBA 8bpp preset can show the tiles in a legible, albeit vertically squashed, fashion.
-
-After opening SKFONT.CG, set the width field to 26, the height field to 13, and the tile format to GBA 8bpp. The default palette will show transparent areas in black and opaque areas in white.
-
-Press Ctrl+G after selecting a tile to see its location in the Offset field, then Enter to make it the first tile in the viewer. Raw data can then be seen by switching to the Hex Editor view (F6). If the file is updated in an external program while open in CrystalTile2, a prompt will appear to refresh the file.
+This repository contains **Mr. SKFONT**, a tile editor created in wxPython for the express purpose of editing SKFONT.CG. Instructions can be found in the [Scripts/gui](https://github.com/TheOpponent/st3-translation-notes/tree/main/Scripts/gui) directory of this repository. Its interface is modeled after [CrystalTile2](https://www.romhacking.net/utilities/818/), which was previously the only tile editor that was capable of viewing the data in SKFONT.CG, albeit in a limited fashion.
 
 The contents of SKFONT.CG are written into memory at `8ccd7ec0`. Tiles that will not be used for translation purposes can be reused arbitrarily (e.g. for custom code) and pointed to with offsets starting at this address.
 
