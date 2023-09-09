@@ -18,7 +18,7 @@ The first table contains data describing entries in the next table. Each entry c
 Offset|Length|Description
 ------|------|-----------
 `0x0` | 4 | Offset for the entry in the next table, starting after the first 8 bytes
-`0x4` | 4 | An unknown value, usually `00 00 80 40`
+`0x4` | 4 | An unknown value, usually `00 00 80 40` (floating point 4.0)
 `0x8` | 4 | An unknown value, possibly an ID
 
 Entries in the second table contain information on the textures.
