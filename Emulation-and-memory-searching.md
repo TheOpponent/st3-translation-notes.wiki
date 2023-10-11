@@ -16,6 +16,7 @@ This is a summary of information found in this [Dreamcast-Talk thread](https://w
 1. Set up your emulator of choice according to your preferences and acquire the Dreamcast Japan BIOS files. For Demul, ensure that buttons are mapped for loading and saving states.
     - For Flycast, open the settings and enable **Advanced > Log to File**. This will write **flycast.log** to the Flycast directory.
 2. Install the newest version of Cheat Engine.
+    - For Flycast, Cheat Engine will need to search outside of private memory. In Cheat Engine, open **Edit > Settings**. In the **Scan Settings** section, enable the **MEM_MAPPED** checkbox.
 3. Load Sakura Taisen 3, then open the emulator process in Cheat Engine. Use the 64-bit version of Cheat Engine for Flycast.
 4. Each emulator has different methods for mapping emulated memory.
     - Demul always uses the addresses `2c000000` and `2cffffff` for emulated RAM.
