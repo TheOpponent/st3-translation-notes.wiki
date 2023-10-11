@@ -33,6 +33,7 @@ This is a summary of information found in this [Dreamcast-Talk thread](https://w
 
 ### Memory Viewer Tips
 - Open a second window in the Memory Viewer using **File > New window**. This will allow for easier searching for addresses referenced by pointers while keeping the original position.
+- With Flycast, the AllocationBase address will match the emulated RAM start address when viewing that region. 
 - The keyboard keys `-` and `+` changes the selected byte by 1.
 - Memory can be edited by directly pasting bytes into the Memory Viewer with Ctrl-V. This can be done for such tasks as testing custom assembly code before committing it in Ghidra, patching modified strings into a region containing script files, or testing edited font tiles by pasting bitmap data into the SKFONT.CG region. Keep in mind that all such edits will be lost after loading a save state.
   - You may need to first **Change page protection** to **Read/write** in the right-click menu to make edits to the region of memory that contains the executable.
