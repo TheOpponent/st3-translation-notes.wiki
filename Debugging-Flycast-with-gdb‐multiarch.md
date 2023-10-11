@@ -56,5 +56,6 @@ layout regs on
 You'll likely need to expand the size of the terminal window to show all of the registers.
 
 6. When the debugger attaches to Flycast, execution will pause. Enter `continue` or `c` to resume, and press Ctrl-C to break.
+7. To set breakpoints in Dreamcast memory addresses, use pointers instead of plain addresses for the `break` command, as in `break *0x8c177548`.
 
-Consult the [gdb documentation](https://sourceware.org/gdb/documentation/) for more information.
+Consult the [gdb documentation](https://sourceware.org/gdb/documentation/) for more information. 
