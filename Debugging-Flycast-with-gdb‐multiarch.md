@@ -55,6 +55,6 @@ layout regs on
 ```
 You'll likely need to expand the size of the terminal window to show all of the registers.
 
-6. When the debugger attaches to Flycast, execution will pause. Enter `continue` or `c` to resume.
+6. When the debugger attaches to Flycast, execution will pause. Enter `continue` or `c` to resume, and press Ctrl-C to break.
 
 Consult the [gdb documentation](https://sourceware.org/gdb/documentation/) for more information.
