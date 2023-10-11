@@ -23,6 +23,7 @@ This is a summary of information found in this [Dreamcast-Talk thread](https://w
         - Open flycast.log in a text editor and search the bottom of the file for a line that looks like this:
          `N[VMEM]: BASE 00007ff4af2a0000 RAM(16 MB) 00007ff4bb2a0000 VRAM64(8 MB) 00007ff4b32a0000 ARAM(2 MB) 00007ff4cf2a0000`
         - The `RAM(16 MB)` address is the start of emulated RAM. Add `0x1000000 - 1` to the address to get the end address, which in this example would be `7ff4bb2a0000` and `7ff4bc29ffff`.
+        - You can use the built-in Windows Calculator for hexadecimal calculations in the Programmer mode.
 5. In the **Memory Scan Options** in Cheat Engine, set the Start and Stop fields to the above addresses for your emulator before searching for values.
     - For Demul, toggle **Config > Pause when Focus is Lost** as needed.
 6. Calculating memory addresses:
