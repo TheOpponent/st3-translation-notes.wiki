@@ -1,6 +1,6 @@
 For the purpose of hacking Sakura Taisen 3, **Demul** and **Flycast** are suitable emulators. Of these two, Flycast is recommended for general use. While Demul is closed-source and has not been updated in many years, it does map its emulated memory in a straightforward, 1:1 fashion. Flycast is being actively developed and has far superior accuracy and compatibility, but to retrieve its base addresses for its emulated memory, it is necessary to enable logging and read the log file, which will contain addresses in 64-bit memory space.
 
-As neither of these emulators have built-in debugging features, **Cheat Engine** is used as an ad-hoc memory viewer/editor and RAM dumping tool. 
+As neither of these emulators have built-in debugging features, **Cheat Engine** is used as an ad-hoc memory viewer/editor and RAM dumping tool. Flycast [can be compiled with a gdb server](https://github.com/TheOpponent/st3-translation-notes/wiki/Debugging-Flycast-with-gdb%E2%80%90multiarch) to enable remote debugging with gdb-multiarch.
 
 As Cheat Engine is only available for Windows, this guide assumes the use of Windows 10 or a similar version. Wine has not been tested.
 
