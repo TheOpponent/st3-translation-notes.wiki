@@ -11,32 +11,21 @@ The following instructions are for compiling Flycast in Windows, and using WSL2 
 - [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install)
 
 ## Compiling Flycast
-1. Clone the source for the `dev` branch of Flycast and update submodules:
+1. Clone the source for Flycast and update submodules, as if building from source normally:
 ```
-git clone https://github.com/flyinghead/flycast -b dev
+git clone https://github.com/flyinghead/flycast
 cd flycast
 git submodule update --init --recursive
 ```
 
 2. Open the directory in Visual Studio and open **Project > CMake Settings for flycast**. 
 3. Set the Configuration type to **Release**. 
-4. In the CMake variables, click **Save and generate CMake cache to load variables**.
-5. In the newly populated list of variables, check **ENABLE_GDB_SERVER** and uncheck **USE_DX9**.
-6. Save CMakeSettings.json to apply these changes.
-7. A small code change is needed to ensure the debugger prints instructions in the correct order. Open the file `core/debug/debug_agent.h`. Find these lines and comment them out or delete them:
-```cpp
-#define SWAP_32(a) ((((a) & 0xff) << 24)  | (((a) & 0xff00) << 8) | (((a) >> 8) & 0xff00) | (((a) >> 24) & 0xff))
-#define SWAP_16(a) ((((a) & 0x00ff) << 8) | (((a) & 0xff00) >> 8))
-```
-Add these lines in their place:
-```cpp
-#define SWAP_32(a) (a)
-#define SWAP_16(a) (a)
-```
-
-8. Build All. By default, builds are generated in a subdirectory named **out**.
-9. Open Flycast to change settings to your preferences and generate emu.cfg. Open emu.cfg in a text editor and change the setting `Debug.GDBEnabled` to `yes`.
-## Installing gdb-multiarch
+4. In the CMake variables, check **ENABLE_GDB_SERVER** and uncheck **USE_DX9**.
+5. Save CMakeSettings.json to apply these changes.
+6. After saving, the ENABLE_GDB_SERVER flag may have been unset. Check that it is still enabled, and if necessary, check the box again and save CMakeSettings.json.
+7. Build All. By default, builds are generated in a subdirectory named **out**.
+8. Open Flycast to change settings to your preferences and generate emu.cfg. Close Flycast, then open emu.cfg in a text editor and change the setting `Debug.GDBEnabled` to `yes`.
+## gdb-multiarch
 While a Windows port of gdb-multiarch exists, it is known to be buggy. The native Linux version will be used instead via WSL2.
 
 1. Open WSL and update your Linux environment.
