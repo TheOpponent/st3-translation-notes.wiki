@@ -8,6 +8,7 @@ The following instructions are for compiling Flycast in Windows, and using WSL2 
 - [CMake](https://cmake.org/download/)
 - git
 - Visual Studio, with the Desktop development with C++ workload installed
+    - Visual Studio Community 2019 and 2022 have been tested for this guide.
 - [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install)
 
 ## Compiling Flycast
