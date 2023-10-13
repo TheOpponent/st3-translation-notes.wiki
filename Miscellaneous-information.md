@@ -36,6 +36,7 @@ A table of pointers located at `8c22c950` contains addresses for each unit. The 
 
 Offset | Description
 -------|------
+`0x00` | Unit number
 `0x2c` | Maximum HP, 2 bytes
 `0x2e` | Current HP, 2 bytes
 `0x34` | Maximum MP, 2 bytes
