@@ -32,32 +32,27 @@ Offset | Description
 `0x1E` | Unknown, normally `00`; can be set to `01`.
 
 # SRPG Addresses
-These addresses are not the actual start of memory regions for each unit, but the start of relevant addresses for hacking purposes.
-Address | Unit
---------|-----
-`8c49d38e` | 1
-`8c49d99e` | 2
-`8c49fdfe` | 3
+A table of pointers located at `8c22c950` contains addresses for each unit. The first pointer is for the player unit.
 
 Offset | Description
 -------|------
-`0x00` | Maximum HP, 2 bytes
-`0x02` | Current HP, 2 bytes
-`0x08` | Maximum MP, 2 bytes
-`0x0a` | Current MP, 2 bytes
-`0x14` | AP display, 2 bytes. Does not reflect actual AP value.
-`0x18` | Maximum AP, 2 bytes. Decreases after taking non-movement actions. Changing this affects unit range.
-`0x44` | Attack stat 1
-`0x45` | Defense stat 1
-`0x46` | Move stat 1
-`0x47` | Attack stat 2
-`0x48` | Defense stat 2
-`0x49` | Move stat 2
-`0x4a` | Attack stat 3
-`0x4b` | Defense stat 3
-`0x4c` | Move stat 3
-`0x124` | Unit is guarding
-`0x154` | Super attack ready
+`0x2c` | Maximum HP, 2 bytes
+`0x2e` | Current HP, 2 bytes
+`0x34` | Maximum MP, 2 bytes
+`0x36` | Current MP, 2 bytes
+`0x40` | AP display, 2 bytes. Does not reflect actual AP value.
+`0x44` | Maximum AP, 2 bytes. Decreases after taking non-movement actions. Changing this affects unit range.
+`0x70` | Attack stat 1
+`0x71` | Defense stat 1
+`0x72` | Move stat 1
+`0x73` | Attack stat 2
+`0x74` | Defense stat 2
+`0x75` | Move stat 2
+`0x76` | Attack stat 3
+`0x77` | Defense stat 3
+`0x78` | Move stat 3
+`0x150` | Unit is guarding
+`0x180` | Super attack ready
 
 # Control Codes
 In all places where text can be written outside of menu screens, the ASCII character `@` followed by letters can be used to change several properties of the text, up to the end of the string. Menu screens use different text writing routines and have their own set of control codes.
