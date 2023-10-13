@@ -31,14 +31,14 @@ This is a summary of information found in this [Dreamcast-Talk thread](https://w
     - For Demul, simply subtract `0x60000000` from Dreamcast addresses to get the equivalent address to use in Cheat Engine. In other words, change the `8c` prefix to `2c` or vice versa.
     - For Flycast, remove the `8c` prefix from a Dreamcast address and add the remainder to the emulated RAM base address. Subtract the base address and add the `8c` prefix to get the Dreamcast address.
 
-### Memory Viewer Tips
-#### Offset Addresses with Flycast
+## Memory Viewer Tips
+### Offset Addresses with Flycast
 If you're using Flycast, although the cheat table will need to use offsets of the emulated RAM base address, relative addresses can be used in the Memory Viewer for an analogous view of Dreamcast memory addresses.
 1. In the Memory Viewer window, go to the emulated RAM base address.
 2. With the byte at that address selected, right click on it and select Show relative addresses, or press Ctrl-Enter.
 3. Addresses on the left margin will now show offsets of the base address. These are equivalent to the Dreamcast addresses without the `8c` prefix.
 
-#### Other Tips
+### Other Tips
 - Open a second window in the Memory Viewer using **File > New window**. This will allow for easier searching for addresses referenced by pointers while keeping the original position.
 - With Flycast, the AllocationBase address will match the emulated RAM start address when viewing that region. 
 - The keyboard keys `-` and `+` change the selected byte by 1.
