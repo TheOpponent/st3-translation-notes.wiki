@@ -32,7 +32,7 @@ Offset | Description
 `0x1E` | Unknown, normally `00`; can be set to `01`.
 
 # SRPG Addresses
-A table of pointers located at `8c22c950` contains addresses for each unit. The first pointer is for the player unit.
+A table of pointers located at `8c22c950` contains addresses for each unit. The first pointer is for the player unit. Each region is 1,552 bytes long.
 
 Offset | Description
 -------|------
