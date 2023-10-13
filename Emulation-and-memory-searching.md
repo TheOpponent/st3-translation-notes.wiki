@@ -18,6 +18,7 @@ This is a summary of information found in this [Dreamcast-Talk thread](https://w
 2. Install the newest version of Cheat Engine.
     - For Flycast, Cheat Engine will need to search outside of private memory. In Cheat Engine, open **Edit > Settings**. In the **Scan Settings** section, enable the **MEM_MAPPED** checkbox.
 3. Load Sakura Taisen 3, then open the emulator process in Cheat Engine. Use the 64-bit version of Cheat Engine for Flycast.
+    - In Flycast, change the Video setting Transparent Sorting to **Per-Pixel** to eliminate some text glitches.
 4. Each emulator has different methods for mapping emulated memory.
     - Demul always uses the addresses `2c000000` and `2cffffff` for emulated RAM.
     - Flycast uses dynamic addresses for emulated RAM. 
