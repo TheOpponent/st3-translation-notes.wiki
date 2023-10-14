@@ -27,9 +27,9 @@ Address | Character
 Offset | Description
 -------|------
 `0x00` | Score, 2-byte signed. Starts at 0.
-`0x02` | Mood, 2-byte signed. Starts at 0. Mood is normal between `00` and `09`. Mood is high at `0A` and greater. Larger values grant larger stat bonuses for combat stages—the largest possible bonus is granted at `1A`. Nominally, the largest possible stat increases from mood is Atk+8, Def+5, Mov+2, but story events can force different limits. Mood is low at any value below 0, starting at `FFFF`, and results in no increases in stats.
+`0x02` | Mood, 2-byte signed. Starts at 0. Mood is normal between `00` and `09`. Mood is high at `0a` and greater. Larger values grant larger stat bonuses for combat stages—the largest possible bonus is granted at `1a`. Nominally, the largest possible stat increases from mood is Atk+8, Def+5, Mov+2, but story events can force different limits. Mood is low at any value below 0, starting at `ffff`, and results in no increases in stats.
 `0x08` | Character is included in status screen if `01`, not present if any other value.
-`0x1E` | Unknown, normally `00`; can be set to `01`.
+`0x1e` | Unknown, normally `00`; can be set to `01`.
 
 # SRPG Addresses
 A table of pointers located at `8c22c950` contains addresses for each unit. The first pointer is for the player unit. Each region is 1,552 bytes long.
@@ -99,25 +99,25 @@ Offset | Description
 `0x0` | Header `ATXT`. This string is copied from `8c0f24e8`.
 `0x10` | Pointer.
 `0x18` | Pointer to text characters region.
-`0x1C` | Pointer.
+`0x1c` | Pointer.
 `0x20` | Maximum characters per line.
 `0x22` | Maximum number of lines.
 `0x26` | Horizontal position of current text character being drawn, 0-15.
 `0x28` | Vertical position of current text character being drawn, 0-2.
-`0x2C` | Horizontal size of character in text box. Default value is `1A`, 26 pixels.
-`0x2D` | Vertical size of character in text box. Default value is `1A`, 26 pixels.
-`0x2E` | Horizontal width of character in text box. 2-byte signed integer. Default value is `1C`, 28 pixels.
+`0x2c` | Horizontal size of character in text box. Default value is `1a`, 26 pixels.
+`0x2d` | Vertical size of character in text box. Default value is `1a`, 26 pixels.
+`0x2e` | Horizontal width of character in text box. 2-byte signed integer. Default value is `1c`, 28 pixels.
 `0x30` | Line height in text box.
 
 The address pointed to at `0x18` in the `ATXT` region contains properties for each character in the string.
 Offset | Description
 -------|------------
 `0x0` | Contents of character in text box.
-`0x2` | Horizontal size of character in text box. Default value is `1A`, 26 pixels.
-`0x3` | Vertical size of character in text box. Default value is `1A`, 26 pixels.
+`0x2` | Horizontal size of character in text box. Default value is `1a`, 26 pixels.
+`0x3` | Vertical size of character in text box. Default value is `1a`, 26 pixels.
 `0x4` | Horizontal offset of character in text box. 2-byte signed integer. Default value is 0.
 `0x6` | Vertical offset of character in text box. 2-byte signed integer. Default value is 0.
-`0x8` | Horizontal width of character in text box. 2-byte signed integer. Default value is `1C`, 28 pixels.
-`0xA` | Vertical offset for successive characters after character in text box. 2-byte signed integer. Default value is 0.
-`0xC` | Color of character in text box. Default is 0, black.
-`0xD` | Unknown.
+`0x8` | Horizontal width of character in text box. 2-byte signed integer. Default value is `1c`, 28 pixels.
+`0xa` | Vertical offset for successive characters after character in text box. 2-byte signed integer. Default value is 0.
+`0xc` | Color of character in text box. Default is 0, black.
+`0xd` | Unknown.
