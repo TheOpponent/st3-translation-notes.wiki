@@ -23,6 +23,10 @@ Address | Character
 `8c5ba740` | Coquelicot
 `8c5ba760` | Lobelia
 `8c5ba780` | Hanabi
+`8c5ba7a0` |
+`8c5ba7c0` | Mell
+`8c5ba7e0` | Ci
+`8c5ba800` |
 
 Offset | Description
 -------|------
