@@ -29,12 +29,12 @@ Offset|Length|Description
 ------|------|-----------
 `0x0` | 4 | The signature `41 53 43 52`, or `ASCR` in ASCII
 `0x4` | 4 | The size of this file after the first 8 bytes
-`0x8` | 4 | The signature `BA AF 55 CC`
-`0xC` | 4 | Location of string offset table
+`0x8` | 4 | The signature `ba af 55 cc` or `24 f7 01 65`
+`0xc` | 4 | Location of string offset table
 `0x10` | 4 | Number of strings in this script
 `0x14` | 4 | Location of offset table for data related to subroutines, purpose currently unknown; appears to always be `0x18`
 `0x18` | 4 | Number of entries in the above table
-`0x1C` | 4 | `00`
+`0x1c` | 4 | `00`
 
 Following this header are data areas:
 - Script-specific bytecode, equal to the number of subroutines named at the bottom of the list of strings
