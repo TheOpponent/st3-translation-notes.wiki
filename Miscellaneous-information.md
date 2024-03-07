@@ -27,6 +27,7 @@ Address | Character
 `8c5ba7c0` | Mell
 `8c5ba7e0` | Ci
 `8c5ba800` |
+`8c5ba820` | Jean
 
 Offset | Description
 -------|------
