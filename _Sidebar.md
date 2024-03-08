@@ -1,4 +1,5 @@
 **Formats**
+* [ASCR format](https://github.com/TheOpponent/st3-translation-notes/wiki/ASCR-format)
 * [SBX/SBN](https://github.com/TheOpponent/st3-translation-notes/wiki/SBX-&-SBN-file-format)
 * [LIP file](https://github.com/TheOpponent/st3-translation-notes/wiki/LIP-file-format)
 * [SKFONT.CG](https://github.com/TheOpponent/st3-translation-notes/wiki/SKFONT.CG)
