@@ -8,11 +8,13 @@ Offset|Length|Description
 `0x0` | 4 | The signature `41 53 43 52`, or `ASCR` in ASCII
 `0x4` | 4 | The size of this file after the first 8 bytes
 `0x8` | 4 | The signature `ba af 55 cc` (most common) or `24 f7 01 65`
-`0xc` | 4 | Location of text offset table
+`0xc` | 4 | Pointer to text offset table
 `0x10` | 4 | Number of lines of text in this script
-`0x14` | 4 | Location of offset table for data related to subroutines, purpose currently unknown
+`0x14` | 4 | Pointer to offset table for data related to subroutines, purpose currently unknown
 `0x18` | 4 | Number of entries in the above table
 `0x1c` | 4 | `00`
+
+Pointers are replaced with memory locations during execution.
 
 ## Binary Data Region
 Immediately following the header is a data area containing script-specific bytecode. A number of subroutines with ASCII names are contained at the bottom of the text area, with the same number of null-terminated byte arrays in this region. The purpose of these byte arrays is currently unknown.
