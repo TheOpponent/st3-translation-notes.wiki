@@ -7,7 +7,7 @@ Offset|Length|Description
 ------|------|-----------
 `0x0` | 4 | The signature `41 53 43 52`, or `ASCR` in ASCII
 `0x4` | 4 | The size of this file after the first 8 bytes
-`0x8` | 4 | The signature `ba af 55 cc` or `24 f7 01 65`
+`0x8` | 4 | The signature `ba af 55 cc` (most common) or `24 f7 01 65`
 `0xc` | 4 | Location of text offset table
 `0x10` | 4 | Number of lines of text in this script
 `0x14` | 4 | Location of offset table for data related to subroutines, purpose currently unknown; appears to always be `0x18`
