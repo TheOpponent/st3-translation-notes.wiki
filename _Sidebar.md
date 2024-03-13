@@ -23,6 +23,7 @@
 - [Custom font tiles](https://github.com/TheOpponent/st3-translation-notes/wiki/Creating-custom-font-tiles)
 - [Map labels](https://github.com/TheOpponent/st3-translation-notes/wiki/Translating-map-labels)
 - Editing compressed graphics
+- Texture locations
 - SRPG strings
 - Menu strings
 - [Video encoding](https://github.com/TheOpponent/st3-translation-notes/wiki/Video-encoding)
