@@ -41,8 +41,8 @@ Offset|Length|Description
 `0x4` | 4 | The size of this file after the first 8 bytes
 `0x8` | 4 | Number of lines of text in this script
 `0xc` | 4 | Pointer to text offset table
-`0x10` | 4 | Number of entries in a secondary table, purpose currently unknown
-`0x14` | 4 | Pointer to offset table for the secondary table
+`0x10` | 4 | Unknown value, equal to number of lines of text
+`0x14` | 4 | Pointer to a secondary table
 `0x18` | 4 | Unknown value
 `0x1c` | 4 | Unknown value
 
