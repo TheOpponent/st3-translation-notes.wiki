@@ -46,4 +46,4 @@ Offset|Length|Description
 `0x18` | 4 | Unknown value
 `0x1c` | 4 | Unknown value
 
-The text offset table may contain some `00` entries. The text area itself has the same format as ASCR.
+The text offset table may contain some `00` entries. The text area itself has the same format as ASCR. All strings are located on 4-byte alignments, with up to 3 `00` bytes after the null-terminating byte where necessary.
