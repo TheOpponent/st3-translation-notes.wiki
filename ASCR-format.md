@@ -31,3 +31,19 @@ The list of strings ends with a number of subroutine calls, and this amount matc
 4. An unknown value
 
 The file ends with at least 1 byte `40` as padding to a 4-byte alignment.
+
+# CTPA Format
+The CTPA format, found in ESM files, is similar to ASCR, except without a signature after the first 8 bytes. These are used for smaller tables of text within SRPG stages, not dialogue.
+## Header
+Offset|Length|Description
+------|------|-----------
+`0x0` | 4 | The signature `43 54 50 41`, or `CTPA` in ASCII
+`0x4` | 4 | The size of this file after the first 8 bytes
+`0x8` | 4 | Number of lines of text in this script
+`0xc` | 4 | Pointer to text offset table
+`0x10` | 4 | Number of entries in a secondary table, purpose currently unknown
+`0x14` | 4 | Pointer to offset table for the secondary table
+`0x18` | 4 | Unknown value
+`0x1c` | 4 | Unknown value
+
+The text offset table may contain some `00` entries.
