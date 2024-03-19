@@ -32,7 +32,7 @@ Address | Character
 Offset | Description
 -------|------
 `0x00` | Score, 2-byte signed. Starts at 0.
-`0x02` | Mood, 2-byte signed. Starts at 0. Mood is normal between `00` and `09`. Mood is high at `0a` and greater. Larger values grant larger stat bonuses for combat stages—the largest possible bonus is granted at `1a`. Nominally, the largest possible stat increases from mood is Atk+8, Def+5, Mov+2, but story events can force different limits. Mood is low at any value below 0, starting at `ffff`, and results in no increases in stats.
+`0x02` | Mood, 2-byte signed. Starts at 0. Mood is set to 0 at the start of each chapter. Mood is normal between `00` and `09`. Mood is high at `0a` and greater. Larger values grant larger stat bonuses for combat stages—the largest possible bonus is granted at `1a`. Nominally, the largest possible stat increases from mood is Atk+8, Def+5, Mov+2, but story events can force different limits. Mood is low at any value below 0, starting at `ffff`, and results in no increases in stats.
 `0x08` | Character is included in status screen if `01`, not present if any other value.
 `0x1e` | Unknown, normally `00`; can be set to `01`.
 
