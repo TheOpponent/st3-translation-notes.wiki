@@ -2,6 +2,7 @@ Hacking and disassembly is done with [Ghidra](https://ghidra-sre.org) and its ex
 
 ## Requirements
 - [Ghidra version 10.0.4](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_10.0.4_build)
+- Updated SuperH4.sinc file from the [Ghidra repository](https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/SuperH4/data/languages)
 - [ghidra_sdc_ldr](https://github.com/lab313ru/ghidra_sdc_ldr)
 
 Though Ghidra 10.0.4 is known to contain the log4j vulnerability, it is the most recent version that can support ghidra_sdc_ldr, which is required to load Dreamcast binaries. ghidra_sdc_ldr targeted version 10.0, but modifying the properties file will allow it to be loaded in the latest 10.0.x version of Ghidra. If the log4j vulnerability is a concern, follow the instructions in the [release notes of version 10.1](https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_10.1_build/Ghidra/Configurations/Public_Release/src/global/docs/WhatsNew.html) to patch version 10.0.4.
@@ -10,9 +11,10 @@ Though Ghidra 10.0.4 is known to contain the log4j vulnerability, it is the most
 
 After extracting assets:
 1. Follow the [instructions to install Ghidra](https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_10.0.4_build/GhidraDocs/InstallationGuide.html) on your system.
-2. After downloading **ghidra_sdc_ldr**, extract **ghidra_sdc_ldr/extension.properties** and open it in a text editor. Change the **version=10.0** line to **version=10.0.4**, and replace the original file in the copy of ghidra_sdc_ldr you downloaded.
-3. Install the modified ghidra_sdc_ldr extension zip in Ghidra by opening **File > Install Extension...** and clicking the green + button at the top of the window.
-4. Create a new Ghidra non-shared project and import **1ST_READ.BIN**. For the Language, select "**SuperH4, default, 32, little, default**". The description should read "**SuperH-4(a) (SH4) little endian**". Click the Options button and set the Base Address to `8c010000`.
+2. In the [SuperH4 language data directory in the Ghidra repository](https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/SuperH4/data/languages), download **SuperH4.sinc** and replace the same file in **Ghidra/Processors/SuperH4/data/languages** in your Ghidra 10.0.4 directory with this new version.
+3. After downloading **ghidra_sdc_ldr**, extract **ghidra_sdc_ldr/extension.properties** and open it in a text editor. Change the **version=10.0** line to **version=10.0.4**, and replace the original file in the copy of ghidra_sdc_ldr you downloaded.
+4. Install the modified ghidra_sdc_ldr extension zip in Ghidra by opening **File > Install Extension...** and clicking the green + button at the top of the window.
+5. Create a new Ghidra non-shared project and import **1ST_READ.BIN**. For the Language, select "**SuperH4, default, 32, little, default**". The description should read "**SuperH-4(a) (SH4) little endian**". Click the Options button and set the Base Address to `8c010000`.
 
 ![0005151](https://user-images.githubusercontent.com/8432212/176923239-b8c4f964-b79d-4f0e-b1af-a290ce241dec.png)
 ![0005152](https://user-images.githubusercontent.com/8432212/176923479-7e51e96b-a601-4eea-8a12-935fc721693c.png)
