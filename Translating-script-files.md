@@ -4,7 +4,6 @@ The CSV files use the pipe character `|` as a delimiter, as it is not used in th
 
 ## Requirements
 - read_sbx.py, read_lip.py, write_sbx.py, write_lip.py from this repository
-    - Dependency: [pythonnet](https://github.com/pythonnet/pythonnet)
 - Text editor or spreadsheet program of your choice
 
 ----
