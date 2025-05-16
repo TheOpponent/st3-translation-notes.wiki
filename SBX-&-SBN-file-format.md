@@ -11,7 +11,7 @@ PRS-compressed data in this game use a variation of the PRS compression scheme u
 
 Data sizes and addresses are little-endian unsigned integers.
 
-The first 16 bytes of the a PRS-compressed file consist of the following:
+The first 16 bytes of a PRS-compressed file consist of the following:
 Offset|Length|Description
 ------|------|-----------
 `0x0` | 4 | The original data signature, a 4-character ASCII sequence
