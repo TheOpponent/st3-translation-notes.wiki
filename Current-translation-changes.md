@@ -63,8 +63,18 @@ Font Offset | Code | Old | New
 `0x138ea`|`82bb`|そ|œ
 `0x13a3c`|`82bc`|ぞ|ù
 `0x13b8e`|`82bd`|た|û
-`0x1ece0`|`82be`|だ|ü
-`0x140d6`|`82bf`|ち|ß
+`0x13ce0`|`82be`|だ|ü
+`0x13e32`|`82bf`|ち|ß
+`0x13f84`|`82c0`|ぢ|Á
+`0x13f84`|`82c1`|っ|Ã
+`0x13f84`|`82c2`|つ|Í
+`0x13f84`|`82c3`|づ|Ó
+`0x13f84`|`82c4`|て|Õ
+`0x13f84`|`82c5`|で|á
+`0x13f84`|`82c6`|と|ã
+`0x13f84`|`82c7`|ど|í
+`0x13f84`|`82c8`|な|ó
+`0x13f84`|`82c9`|に|õ
 
 ## Map label translations
 Starting at `0x28998`, ten tiles (3380 bytes) are used for translations of map labels defined in script files. Leftover tiles are allotted—but unused in the English translation—for the benefit of potential non-English translators. Labels are translated in the order they appear in-game.
